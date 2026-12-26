@@ -13,11 +13,16 @@ public partial class Player : CharacterBody3D
 	private Node3D _kepala;          // node "Head", tempat kamera
 	private float _sudutMenengadah = 0f;  // sudut kepala naik/turun saat ini
 	private const float Gravitasi = 9.8f; // tarikan ke bawah
+	private RayCast3D _sinar;        // sinar bidik dari kamera
+	private Label _labelPetunjuk;    // teks "Tekan E ..." di layar
+	private Node _sasaran;           // objek interaktif yang sedang dibidik
 
 	// Dijalankan sekali saat game mulai
 	public override void _Ready()
 	{
 		_kepala = GetNode<Node3D>("Head");
+		_sinar = GetNode<RayCast3D>("Head/Camera3D/RayCast3D");
+		_labelPetunjuk = GetNode<Label>("CanvasLayer/Petunjuk");
 		Input.MouseMode = Input.MouseModeEnum.Captured; // sembunyikan kursor
 	}
 
@@ -44,11 +49,18 @@ public partial class Player : CharacterBody3D
 		{
 			Input.MouseMode = Input.MouseModeEnum.Visible;
 		}
+		// Tombol E: pakai objek yang sedang dibidik
+		if (@event.IsActionPressed("interact") && _sasaran != null)
+		{
+			_sasaran.Call("Interact", this);
+		}
 	}
 
 	// Dijalankan terus-menerus, untuk urusan gerak badan
 	public override void _PhysicsProcess(double delta)
 	{
+		CekSasaran(); // cek apa yang sedang dibidik
+
 		// 1. Baca tombol arah: hasilnya kiri/kanan dan maju/mundur
 		Vector2 arahTombol = Input.GetVector("move_left", "move_right",
 											 "move_forward", "move_back");
@@ -84,5 +96,22 @@ public partial class Player : CharacterBody3D
 		// 6. Terapkan gerakan (juga menjaga pemain tidak menembus dinding)
 		Velocity = v;
 		MoveAndSlide();
+	}
+
+	// Cek apa yang sedang dibidik, lalu tampilkan teks petunjuknya
+	private void CekSasaran()
+	{
+		_sasaran = null;
+		_labelPetunjuk.Text = "";
+
+		if (_sinar.IsColliding())
+		{
+			Node objek = _sinar.GetCollider() as Node;
+			if (objek != null && objek.IsInGroup("interactable"))
+			{
+				_sasaran = objek;
+				_labelPetunjuk.Text = objek.Get("TeksPetunjuk").AsString();
+			}
+		}
 	}
 }
