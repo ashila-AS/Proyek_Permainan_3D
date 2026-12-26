@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ljekle36i522"]
+
+[ext_resource type="FontFile" uid="uid://c0vc5cagak7is" path="res://ui/fonts/Fredoka-Medium.ttf" id="1_rqugq"]
+
+[resource]
+default_font = ExtResource("1_rqugq")
+default_font_size = 18

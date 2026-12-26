@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cd32inds11nn3"]
+
+[ext_resource type="AudioStream" uid="uid://qxemir1iws0j" path="res://assets/audio/soundza-sneaking-around.wav" id="1_wcean"]
+[ext_resource type="Script" uid="uid://d33wve63lgfq5" path="res://ui/scripts/Musik.cs" id="2_cys82"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1104805948]
+stream = ExtResource("1_wcean")
+script = ExtResource("2_cys82")
+LaguMenu = ExtResource("1_wcean")

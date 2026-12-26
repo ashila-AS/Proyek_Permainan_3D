@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://bwl8nwa3tuea5"]
+
+[ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_ignij"]
+[ext_resource type="Script" uid="uid://cf5ljaxfxqnls" path="res://ui/scripts/MainMenu.cs" id="2_ignij"]
+[ext_resource type="PackedScene" uid="uid://sunikd3wgyqx" path="res://assets/external/mint-night-natural-history-museum.glb" id="3_6efc5"]
+[ext_resource type="FontFile" uid="uid://djnqnqbyu4tjk" path="res://ui/fonts/YoungSerif-Regular.ttf" id="4_y2dr6"]
+[ext_resource type="Script" uid="uid://ds2hhq6gf7brs" path="res://ui/scripts/TombolAnimasi.cs" id="5_tn1ha"]
+[ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="6_ngg10"]
+[ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="7_8q32h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_viodk"]
+albedo_color = Color(0.05882353, 0.101960786, 0.08627451, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hed0w"]
+material = SubResource("StandardMaterial3D_viodk")
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odeog"]
+shading_mode = 0
+albedo_color = Color(0.9607843, 0.8745098, 0.65882355, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_56h5j"]
+material = SubResource("StandardMaterial3D_odeog")
+radius = 2.0
+height = 2.0
+
+[sub_resource type="Gradient" id="Gradient_png5g"]
+colors = PackedColorArray(0.9607843, 0.8745098, 0.65882355, 0.50980395, 0.9607843, 0.8745098, 0.65882355, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_viodk"]
+gradient = SubResource("Gradient_png5g")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_56h5j"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_viodk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_hed0w"]
+material = SubResource("StandardMaterial3D_56h5j")
+size = Vector2(14, 12)
+
+[sub_resource type="Environment" id="Environment_hed0w"]
+background_mode = 1
+background_color = Color(0.03529412, 0.07450981, 0.11372549, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16470589, 0.22745098, 0.3137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmr83"]
+bg_color = Color(0.054381587, 0.10317976, 0.15196553, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5142715, 0.41894212, 0.21522164, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hed0w"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1456j"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_duqxt"]
+bg_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+corner_detail = 20
+
+[node name="MainMenu" type="Control" unique_id=1933870378]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ignij")
+script = ExtResource("2_ignij")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=927822897]
+
+[node name="mint-night-natural-history-museum" parent="Node3D" unique_id=1657325924 instance=ExtResource("3_6efc5")]
+transform = Transform3D(1.0965254, 0.008476026, -0.08695028, -0.0084495, 1.0999677, 0.00067001244, 0.08695283, 5.7383612e-11, 1.096558, 4.7681055, -2.8680887, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=2143230354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+mesh = SubResource("PlaneMesh_hed0w")
+
+[node name="Node3D" type="Node3D" parent="Node3D" unique_id=1618436487]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D/Node3D" unique_id=36881673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 15)
+h_offset = -3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D/Node3D/Camera3D" unique_id=1592154969]
+transform = Transform3D(0.88376564, -0.4679298, 2.045386e-08, 0, -4.371139e-08, -1, 0.4679298, 0.88376564, -3.8630624e-08, 36.12646, 22.852934, -41.855904)
+mesh = SubResource("SphereMesh_56h5j")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Node3D/Camera3D" unique_id=455564750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.126, 22.85, -42)
+mesh = SubResource("QuadMesh_hed0w")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D/Node3D" unique_id=1613853927]
+transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427876, -0.5, -0.55667037, 0.66341394, 0, 0, 0)
+light_color = Color(0.56078434, 0.65882355, 0.8156863, 1)
+light_energy = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D/Node3D" unique_id=1986946081]
+environment = SubResource("Environment_hed0w")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D/Node3D" unique_id=662701103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6988873, 0, 4.3319397)
+light_color = Color(0.95686275, 0.77254903, 0.41568628, 1)
+light_energy = 2.0
+omni_range = 6.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=372659808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.07450981, 0.11372549, 0)
+
+[node name="Panel" type="Panel" parent="ColorRect" unique_id=624710054]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 62.0
+offset_right = 530.0
+offset_bottom = -62.0
+grow_vertical = 2
+offset_transform_position = Vector2(620, 72)
+offset_transform_position_ratio = Vector2(62, -62)
+theme_override_styles/panel = SubResource("StyleBoxFlat_rmr83")
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/Panel" unique_id=1157981040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/Panel/MarginContainer" unique_id=915122480]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="HSeparator" type="HSeparator" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=724894140]
+layout_mode = 2
+
+[node name="Petugas" type="Label" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1786882228]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "PETUGAS MUSEUM"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=687815448]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Hush" type="Label" parent="ColorRect/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2121395117]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.91764706, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("4_y2dr6")
+theme_override_font_sizes/font_size = 40
+text = "HUSH"
+
+[node name="Hour" type="Label" parent="ColorRect/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1362846029]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.827451, 0.63529414, 1)
+theme_override_fonts/font = ExtResource("4_y2dr6")
+theme_override_font_sizes/font_size = 40
+text = "HOUR"
+
+[node name="HSeparator2" type="HSeparator" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1552412036]
+layout_mode = 2
+
+[node name="Deskripsi" type="Label" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1021437220]
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 15
+text = "Museum akan dibuka lagi besok pagi. Malam ini tim pemugaran memindahkan semua artefak untuk dibersihkan, dan lupa mengembalikannya. Inspektur keamanan akan berkeliling beberapa menit lagi. Hanya kamu yang masih ada di gedung."
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="HSeparator3" type="HSeparator" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=965636007]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1029887775]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_hed0w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1456j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_duqxt")
+text = "Mulai"
+script = ExtResource("5_tn1ha")
+SuaraSorot = ExtResource("6_ngg10")
+SuaraKlik = ExtResource("7_8q32h")
+
+[node name="GuideButton" type="Button" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1035359766]
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "Guide"
+flat = true
+script = ExtResource("5_tn1ha")
+SuaraSorot = ExtResource("6_ngg10")
+SuaraKlik = ExtResource("7_8q32h")
+
+[node name="AboutButton" type="Button" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=495502751]
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "About Us"
+flat = true
+script = ExtResource("5_tn1ha")
+SuaraSorot = ExtResource("6_ngg10")
+SuaraKlik = ExtResource("7_8q32h")
+
+[node name="ExitButton" type="Button" parent="ColorRect/Panel/MarginContainer/VBoxContainer" unique_id=1172903367]
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "Keluar"
+flat = true
+script = ExtResource("5_tn1ha")
+SuaraSorot = ExtResource("6_ngg10")
+SuaraKlik = ExtResource("7_8q32h")
