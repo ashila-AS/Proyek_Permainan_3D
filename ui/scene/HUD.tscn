@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://c3kh3nlltwenl"]
+
+[ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_5t1pm"]
+[ext_resource type="Script" uid="uid://hn3t5aor3nn2" path="res://ui/scripts/HUD.cs" id="1_ed0cy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bb1gm"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgjep"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdh1g"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt4ho"]
+bg_color = Color(0.25490198, 0.3764706, 0.50980395, 0.5686275)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3irj8"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 0.5686275)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxmpa"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1343815462]
+script = ExtResource("1_ed0cy")
+
+[node name="Control" type="Control" parent="." unique_id=988118610]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_5t1pm")
+
+[node name="KiriAtas" type="PanelContainer" parent="Control" unique_id=616101352]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 260.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bb1gm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/KiriAtas" unique_id=831423887]
+layout_mode = 2
+alignment = 1
+
+[node name="Terpasang" type="Label" parent="Control/KiriAtas/VBoxContainer" unique_id=1465522945]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Terpasang"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Salah" type="Label" parent="Control/KiriAtas/VBoxContainer" unique_id=1040111333]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96584743, 0, 0.04274796, 1)
+text = "Salah"
+horizontal_alignment = 1
+
+[node name="TengahAtas" type="PanelContainer" parent="Control" unique_id=1145946987]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dgjep")
+
+[node name="Hafalkan" type="Label" parent="Control/TengahAtas" unique_id=1458347771]
+unique_name_in_owner = true
+layout_mode = 2
+text = "																															Hafalkan																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"
+horizontal_alignment = 1
+
+[node name="KananAtas" type="PanelContainer" parent="Control" unique_id=1699643645]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdh1g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/KananAtas" unique_id=630209844]
+layout_mode = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Patroli" type="Label" parent="Control/KananAtas/VBoxContainer" unique_id=1880827512]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Patroli | "
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/KananAtas/VBoxContainer" unique_id=425536170]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(225, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_qt4ho")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3irj8")
+show_percentage = false
+
+[node name="Bidik" type="Label" parent="Control" unique_id=1696282069]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -16.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 34
+text = "+"
+horizontal_alignment = 1
+
+[node name="Petunjuk" type="Label" parent="Control" unique_id=1233767162]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 34.0
+offset_right = 200.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tekan E untuk mengambil"
+horizontal_alignment = 1
+
+[node name="KiriBawah" type="PanelContainer" parent="Control" unique_id=1650007615]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dxmpa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/KiriBawah" unique_id=2020158409]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control/KiriBawah/HBoxContainer" unique_id=1975438129]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer" unique_id=1626358292]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(72, 72)
+
+[node name="Camera3D" type="Camera3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=734335371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.9)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1850649695]
+transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427876, -0.5, -0.55667037, 0.66341394, 0, 0, 0)
+
+[node name="Dudukan" type="Node3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=581223132]
+unique_name_in_owner = true
+
+[node name="Dibawa" type="Label" parent="Control/KiriBawah/HBoxContainer" unique_id=1680586696]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dibawa"
+horizontal_alignment = 1

@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://peltj686u18n"]
+
+[ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_mr2hl"]
+[ext_resource type="Script" uid="uid://cmh7n502qw2ss" path="res://ui/scripts/Jeda.cs" id="1_xeb20"]
+[ext_resource type="FontFile" uid="uid://djnqnqbyu4tjk" path="res://ui/fonts/YoungSerif-Regular.ttf" id="2_xeb20"]
+[ext_resource type="Script" uid="uid://ds2hhq6gf7brs" path="res://ui/scripts/TombolAnimasi.cs" id="3_j5o3h"]
+[ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="4_j365q"]
+[ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="5_knoyk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5o3h"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5137255, 0.41960785, 0.21568628, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdcbu"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scg8c"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v173t"]
+bg_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+corner_detail = 20
+
+[node name="Jeda" type="CanvasLayer" unique_id=1864181515]
+process_mode = 3
+script = ExtResource("1_xeb20")
+
+[node name="Control" type="Control" parent="." unique_id=2098138832]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mr2hl")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1969629372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=768124737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/CenterContainer" unique_id=639323893]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j5o3h")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CenterContainer/PanelContainer" unique_id=1611120729]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=1625023881]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Judul" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2065465920]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92156863, 0.827451, 0.63529414, 1)
+theme_override_fonts/font = ExtResource("2_xeb20")
+theme_override_font_sizes/font_size = 30
+text = "JEDA"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=376582333]
+layout_mode = 2
+
+[node name="LanjutButton" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1617309442]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_xdcbu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_scg8c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v173t")
+text = "Lanjut"
+script = ExtResource("3_j5o3h")
+SuaraSorot = ExtResource("4_j365q")
+SuaraKlik = ExtResource("5_knoyk")
+
+[node name="UlangiButton" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1198623036]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ulangi Ronde"
+flat = true
+script = ExtResource("3_j5o3h")
+SuaraSorot = ExtResource("4_j365q")
+SuaraKlik = ExtResource("5_knoyk")
+
+[node name="MenuButton" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1075789121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+text = "Menu Utama"
+flat = true
+script = ExtResource("3_j5o3h")
+SuaraSorot = ExtResource("4_j365q")
+SuaraKlik = ExtResource("5_knoyk")
