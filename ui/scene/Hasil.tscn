@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://chmre2bp8i8at"]
+
+[ext_resource type="Script" uid="uid://7hgnsehw4ujv" path="res://ui/scripts/Hasil.cs" id="1_hyl4k"]
+[ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_nebop"]
+[ext_resource type="Script" uid="uid://ds2hhq6gf7brs" path="res://ui/scripts/TombolAnimasi.cs" id="2_hyl4k"]
+[ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="3_77nfj"]
+[ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="4_0ikpv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hyl4k"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84313726, 0.7176471, 0.4627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1phg"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7h2v3"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mukb"]
+bg_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hed0w"]
+bg_color = Color(0.14003158, 0.19326165, 0.23623252, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5529412, 0.48235294, 0.33333334, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Hasil" type="CanvasLayer" unique_id=376720403]
+process_mode = 3
+layer = 20
+script = ExtResource("1_hyl4k")
+
+[node name="Control" type="Control" parent="." unique_id=308099423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nebop")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=363032362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.019, 0.0345, 0.05, 0.74509805)
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=991729988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/CenterContainer" unique_id=148920401]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hyl4k")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CenterContainer/PanelContainer" unique_id=1260153022]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=643894216]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Judul" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=628025379]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Judul"
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="Bintang" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=850226043]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8509804, 0.7411765, 0.49019608, 1)
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1304412816]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0.8156863, 0.77254903, 1)
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=518207431]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="UtamaButton" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=676959567]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TombolUtama"
+theme_override_colors/font_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_pressed_color = Color(0.09019608, 0.12941177, 0.16470589, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_c1phg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7h2v3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6mukb")
+text = "Lanjut"
+script = ExtResource("2_hyl4k")
+SuaraSorot = ExtResource("3_77nfj")
+SuaraKlik = ExtResource("4_0ikpv")
+
+[node name="MenuButton" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1958540223]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.79607844, 0.67058825, 0.40784314, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_hed0w")
+text = "Ulangi"
+flat = true
+script = ExtResource("2_hyl4k")
+SuaraSorot = ExtResource("3_77nfj")
+SuaraKlik = ExtResource("4_0ikpv")

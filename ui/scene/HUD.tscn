@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://hn3t5aor3nn2" path="res://ui/scripts/HUD.cs" id="1_ed0cy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bb1gm"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
 border_width_left = 2
 border_width_top = 2
@@ -12,6 +16,10 @@ border_width_bottom = 2
 border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgjep"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
 border_width_left = 2
 border_width_top = 2
@@ -20,6 +28,10 @@ border_width_bottom = 2
 border_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdh1g"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
 border_width_left = 2
 border_width_top = 2
@@ -42,6 +54,10 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxmpa"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 bg_color = Color(0.05490196, 0.101960786, 0.15294118, 0.5686275)
 border_width_left = 2
 border_width_top = 2
@@ -79,7 +95,6 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Terpasang"
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Salah" type="Label" parent="Control/KiriAtas/VBoxContainer" unique_id=1040111333]
@@ -87,9 +102,9 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96584743, 0, 0.04274796, 1)
 text = "Salah"
-horizontal_alignment = 1
 
 [node name="TengahAtas" type="PanelContainer" parent="Control" unique_id=1145946987]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -98,7 +113,6 @@ offset_left = -150.0
 offset_top = 20.0
 offset_right = 150.0
 offset_bottom = 64.0
-grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dgjep")
 
 [node name="Hafalkan" type="Label" parent="Control/TengahAtas" unique_id=1458347771]
@@ -128,8 +142,7 @@ alignment = 1
 [node name="Patroli" type="Label" parent="Control/KananAtas/VBoxContainer" unique_id=1880827512]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Patroli | "
-horizontal_alignment = 1
+text = "Patroli"
 
 [node name="ProgressBar" type="ProgressBar" parent="Control/KananAtas/VBoxContainer" unique_id=425536170]
 unique_name_in_owner = true
@@ -197,7 +210,9 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer" unique_id=1626358292]
 own_world_3d = true
 transparent_bg = true
+handle_input_locally = false
 size = Vector2i(72, 72)
+render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=734335371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.9)
@@ -212,4 +227,3 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 layout_mode = 2
 text = "Dibawa"
-horizontal_alignment = 1
