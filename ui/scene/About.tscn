@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://70kvxibindhg"]
+
+[ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_maw8t"]
+[ext_resource type="Script" uid="uid://ca0np14cxuoyk" path="res://ui/scripts/BackButton.cs" id="2_wwje5"]
+[ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="3_5k313"]
+[ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="4_xjyc1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vqk8"]
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xww4o"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sti35"]
+bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bon5n"]
+bg_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+
+[node name="About" type="Control" unique_id=1767831428]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_maw8t")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1756965881]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03529412, 0.07450981, 0.11372549, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1202371397]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=883748506]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0vqk8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1349039287]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=17336435]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Judul" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=485104206]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "TIM TOBANGADO"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1556081910]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Anggota" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1574018868]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "1. Ashila Aulia Salwa (251511035)
+2. Hasya Nadana Hakim (251511040)
+3. Rainissa Azizah (251511059)"
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1445471705]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1074680406]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.03529412, 0.07450981, 0.11372549, 1)
+theme_override_colors/font_pressed_color = Color(0.03529412, 0.07450981, 0.11372549, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_xww4o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sti35")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bon5n")
+text = "Kembali"
+script = ExtResource("2_wwje5")
+SuaraSorot = ExtResource("3_5k313")
+SuaraKlik = ExtResource("4_xjyc1")

@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="HushHour"
+run/main_scene="uid://bwl8nwa3tuea5"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Transisi="*uid://4i4oel6hodjm"
+Musik="*uid://cd32inds11nn3"
 
 [display]
 
