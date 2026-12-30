@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c450tmnbcynxo"]
+
+[ext_resource type="PackedScene" uid="uid://cgx3h78a3brsx" path="res://world/Level1.tscn" id="1_4j6wf"]
+[ext_resource type="PackedScene" uid="uid://dnxfx7hsn5g5f" path="res://world/Player.tscn" id="2_fx1q7"]
+[ext_resource type="PackedScene" uid="uid://ce0811iop6j7m" path="res://assets/Hasya/glb/meja_pindahan.glb" id="3_qm8ko"]
+[ext_resource type="PackedScene" uid="uid://bpxc8ks28c0wj" path="res://assets/Ashila/glb/vas.glb" id="4_vss3o"]
+[ext_resource type="PackedScene" uid="uid://crsy05feuct4f" path="res://assets/Ashila/glb/pedestal.glb" id="5_wi5xi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7cxm"]
+size = Vector3(1.45, 0.82, 0.88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omxc6"]
+size = Vector3(0.4, 0.5, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nm0gy"]
+size = Vector3(4, 4, 4)
+
+[node name="Main" type="Node3D" unique_id=1568315133]
+
+[node name="Level1" parent="." unique_id=556098442 instance=ExtResource("1_4j6wf")]
+
+[node name="Player" parent="." unique_id=510715531 instance=ExtResource("2_fx1q7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.3)
+
+[node name="Meja" type="StaticBody3D" parent="." unique_id=1276289493]
+
+[node name="meja_pindahan" parent="Meja" unique_id=43016214 instance=ExtResource("3_qm8ko")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meja" unique_id=394047801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+shape = SubResource("BoxShape3D_b7cxm")
+
+[node name="Vas" type="StaticBody3D" parent="." unique_id=2107114337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.82, 0)
+
+[node name="vas2" parent="Vas" unique_id=297762302 instance=ExtResource("4_vss3o")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vas" unique_id=482972978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_omxc6")
+
+[node name="Pedestal" type="StaticBody3D" parent="." unique_id=1459208780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -4)
+
+[node name="pedestal2" parent="Pedestal" unique_id=1196490332 instance=ExtResource("5_wi5xi")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal" unique_id=177710532]
+shape = SubResource("BoxShape3D_nm0gy")
