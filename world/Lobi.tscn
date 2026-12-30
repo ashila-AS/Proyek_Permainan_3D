@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bpsixplynmnnb"]
+
+[ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="1_vl2as"]
+[ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="2_8mjqt"]
+[ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="3_3fjlf"]
+[ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="4_8mjqt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrivr"]
+albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
+roughness = 0.3
+
+[sub_resource type="Environment" id="Environment_5iek5"]
+background_mode = 1
+background_color = Color(0.019607844, 0.02745098, 0.050980393, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.23137255, 0.29411766, 0.45882353, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(1.8, 2, 0.8)
+
+[node name="Lobi" type="Node3D" unique_id=485360473]
+
+[node name="PintuMasuk" parent="." unique_id=1524084808 instance=ExtResource("1_vl2as")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="PintuKeLevel1" parent="." unique_id=2024510543 instance=ExtResource("1_vl2as")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Lantai" type="CSGBox3D" parent="." unique_id=351739623 groups=["lantai_marmer"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(8, 0.2, 8)
+material = SubResource("StandardMaterial3D_xrivr")
+
+[node name="Dinding" type="CSGCombiner3D" parent="." unique_id=930832219]
+use_collision = true
+
+[node name="DindingUtara" type="CSGBox3D" parent="Dinding" unique_id=233991004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -4)
+size = Vector3(8, 4.5, 0.2)
+material = ExtResource("2_8mjqt")
+
+[node name="DindingSelatan" type="CSGBox3D" parent="Dinding" unique_id=1493015827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4)
+size = Vector3(8, 4.5, 0.2)
+material = ExtResource("2_8mjqt")
+
+[node name="DindingBarat" type="CSGBox3D" parent="Dinding" unique_id=487774477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.25, 0)
+size = Vector3(0.2, 4.5, 8)
+material = ExtResource("2_8mjqt")
+
+[node name="DindingTimur" type="CSGBox3D" parent="Dinding" unique_id=996071021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.25, 0)
+size = Vector3(0.2, 4.5, 8)
+material = ExtResource("2_8mjqt")
+
+[node name="LubangSelatan" type="CSGBox3D" parent="Dinding" unique_id=1586320797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 4)
+operation = 2
+size = Vector3(1.76, 1.9, 1)
+material = ExtResource("2_8mjqt")
+
+[node name="LengkungSelatan" type="CSGCylinder3D" parent="Dinding" unique_id=923238301]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.9, 4)
+operation = 2
+radius = 0.88
+height = 1.0
+sides = 32
+material = ExtResource("2_8mjqt")
+
+[node name="LubangUtara" type="CSGBox3D" parent="Dinding" unique_id=1119911262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -4)
+operation = 2
+size = Vector3(1.76, 1.9, 1)
+material = ExtResource("2_8mjqt")
+
+[node name="LengkungUtara" type="CSGCylinder3D" parent="Dinding" unique_id=1050756425]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.9, -4)
+operation = 2
+radius = 0.88
+height = 1.0
+sides = 32
+material = ExtResource("2_8mjqt")
+
+[node name="LangitLangit" type="CSGBox3D" parent="Dinding" unique_id=1513309038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+size = Vector3(8, 0.2, 8)
+material = ExtResource("2_8mjqt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2030352444]
+environment = SubResource("Environment_5iek5")
+
+[node name="LampuRuang" type="OmniLight3D" parent="." unique_id=1850828272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+light_color = Color(0.47843137, 0.58431375, 0.7882353, 1)
+light_energy = 0.8
+light_specular = 0.0
+omni_range = 10.0
+omni_attenuation = 0.5
+
+[node name="LampuDinding1" type="Node3D" parent="." unique_id=425318883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1, -3.85)
+
+[node name="lampu_dinding" parent="LampuDinding1" unique_id=1626986128 instance=ExtResource("3_3fjlf")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LampuDinding1" unique_id=11014618]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 5.0
+spot_range = 7.0
+
+[node name="LampuDinding2" type="Node3D" parent="." unique_id=1516233388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, -3.85)
+
+[node name="lampu_dinding" parent="LampuDinding2" unique_id=2108748186 instance=ExtResource("3_3fjlf")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LampuDinding2" unique_id=2062439687]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 5.0
+spot_range = 7.0
+
+[node name="TitikMuncul" type="Marker3D" parent="." unique_id=1233424292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.5)
+
+[node name="PemicuKeLevel1" type="Area3D" parent="." unique_id=1636553972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4.5)
+script = ExtResource("4_8mjqt")
+Tujuan = "Level1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PemicuKeLevel1" unique_id=178040732]
+shape = SubResource("BoxShape3D_xrivr")
