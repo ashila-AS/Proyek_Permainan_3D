@@ -3,9 +3,12 @@
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="1_cex0q"]
 [ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="2_3hdjr"]
 [ext_resource type="PackedScene" uid="uid://d4hmbycl0bqw1" path="res://assets/Rainissa/glb/rak.glb" id="3_w2qf1"]
-[ext_resource type="PackedScene" uid="uid://dd2hfvfttphy6" path="res://assets/Rainissa/glb/bangku.glb" id="4_f2uhy"]
+[ext_resource type="PackedScene" uid="uid://dwba864mfyx5g" path="res://assets/Hasya/glb/lampu.glb" id="5_4gvs7"]
 [ext_resource type="PackedScene" uid="uid://ptlkdptevwfc" path="res://assets/Rainissa/glb/tiang_pembatas.glb" id="5_7lerx"]
-[ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="6_f2uhy"]
+[ext_resource type="PackedScene" uid="uid://di4gpq4rhax68" path="res://assets/Rainissa/glb/wall_cream_atas_2m.glb" id="6_4svcx"]
+[ext_resource type="Texture2D" uid="uid://dme2ireof2t4a" path="res://assets/external/wall_creamblue_2m_T_wall_cream_2m.png" id="7_ke78j"]
+[ext_resource type="PackedScene" uid="uid://tcyqufx2jth3" path="res://assets/external/wall_cream_2m.glb" id="8_c4ewy"]
+[ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="9_4svcx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ap0w"]
 albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
@@ -16,13 +19,17 @@ albedo_color = Color(0.10980392, 0.14117648, 0.21960784, 1)
 roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gvs7"]
-size = Vector3(1.25, 1.85, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4svcx"]
-size = Vector3(1.6, 0.46, 0.5)
+size = Vector3(9.24, 4.5, 0.75)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ke78j"]
 size = Vector3(1.66, 0.95, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13qdw"]
+albedo_color = Color(0.47843137, 0.43137255, 0.33333334, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+material = SubResource("StandardMaterial3D_13qdw")
+size = Vector3(0.05, 2.75, 0.67509764)
 
 [sub_resource type="Environment" id="Environment_f2uhy"]
 background_mode = 1
@@ -30,6 +37,16 @@ background_color = Color(0.019607844, 0.02745098, 0.050980393, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.23137255, 0.29411766, 0.45882353, 1)
 ambient_light_energy = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oag56"]
+albedo_texture = ExtResource("7_ke78j")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hspko"]
+albedo_texture = ExtResource("7_ke78j")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ke78j"]
+albedo_color = Color(0.6117647, 0.54901963, 0.41960785, 1)
+roughness = 0.85
 
 [node name="Level3" type="Node3D" unique_id=556098442]
 
@@ -109,44 +126,39 @@ material = SubResource("StandardMaterial3D_f2uhy")
 
 [node name="PintuMasuk" parent="." unique_id=296913890 instance=ExtResource("2_3hdjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+visible = false
 
 [node name="Properti" type="Node3D" parent="." unique_id=698303845]
 
 [node name="Rak1" type="StaticBody3D" parent="Properti" unique_id=1849974516]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0, 4.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.56)
 
 [node name="rak" parent="Properti/Rak1" unique_id=1738427725 instance=ExtResource("3_w2qf1")]
+transform = Transform3D(6, 0, 0, 0, 1.41, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak1" unique_id=2117895936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 shape = SubResource("BoxShape3D_4gvs7")
 
-[node name="Rak2" type="StaticBody3D" parent="Properti" unique_id=2041806300]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 4.5)
+[node name="Rak2" type="StaticBody3D" parent="Properti" unique_id=1476938460]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.56, 0, -0.2)
 
-[node name="rak" parent="Properti/Rak2" unique_id=275451386 instance=ExtResource("3_w2qf1")]
+[node name="rak" parent="Properti/Rak2" unique_id=1094303647 instance=ExtResource("3_w2qf1")]
+transform = Transform3D(4.9, 0, 0, 0, 1.41, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak2" unique_id=1935685099]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak2" unique_id=677906037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 shape = SubResource("BoxShape3D_4gvs7")
 
-[node name="Bangku1" type="StaticBody3D" parent="Properti" unique_id=147984456]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.2, 0, 3.1)
+[node name="Rak3" type="StaticBody3D" parent="Properti" unique_id=820507006]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.56, 0, -0.2)
 
-[node name="bangku" parent="Properti/Bangku1" unique_id=1607287692 instance=ExtResource("4_f2uhy")]
+[node name="rak" parent="Properti/Rak3" unique_id=1364122298 instance=ExtResource("3_w2qf1")]
+transform = Transform3D(4.9, 0, 0, 0, 1.41, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku1" unique_id=232948776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
-shape = SubResource("BoxShape3D_4svcx")
-
-[node name="Bangku2" type="StaticBody3D" parent="Properti" unique_id=484061587]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.2, 0, 3.1)
-
-[node name="bangku" parent="Properti/Bangku2" unique_id=1842052086 instance=ExtResource("4_f2uhy")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku2" unique_id=623915062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
-shape = SubResource("BoxShape3D_4svcx")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak3" unique_id=2061875963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("BoxShape3D_4gvs7")
 
 [node name="TiangPembatas1" type="StaticBody3D" parent="Properti" unique_id=728556521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
@@ -184,6 +196,30 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 shape = SubResource("BoxShape3D_ke78j")
 
+[node name="Sekat1" type="MeshInstance3D" parent="Properti" unique_id=1595295739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.224789, 2.65, -4.5465937)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="Sekat2" type="MeshInstance3D" parent="Properti" unique_id=631277952]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.523, 2.65, -4.202)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="Sekat3" type="MeshInstance3D" parent="Properti" unique_id=741832228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.225, 2.65, -4.547)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="Sekat4" type="MeshInstance3D" parent="Properti" unique_id=1335619651]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.523, 2.65, -4.202)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="Sekat5" type="MeshInstance3D" parent="Properti" unique_id=459581426]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5345488, 2.65, 4.672615)
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="Sekat6" type="MeshInstance3D" parent="Properti" unique_id=783608112]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.535, 2.65, 4.673)
+mesh = SubResource("BoxMesh_xrivr")
+
 [node name="Pencahayaan" type="Node3D" parent="." unique_id=75389778]
 
 [node name="LampuRuang" type="OmniLight3D" parent="Pencahayaan" unique_id=535279960]
@@ -194,49 +230,183 @@ light_specular = 0.0
 omni_range = 15.0
 omni_attenuation = 0.5
 
-[node name="LampuDinding1" type="Node3D" parent="Pencahayaan" unique_id=1392209873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -4.85)
+[node name="LampuRak1" type="Node3D" parent="Pencahayaan" unique_id=1392209873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.95, -4.55)
 
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding1" unique_id=1626986128 instance=ExtResource("6_f2uhy")]
+[node name="lampu" parent="Pencahayaan/LampuRak1" unique_id=355001543 instance=ExtResource("5_4gvs7")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding1" unique_id=1410079203]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak1" unique_id=1410079203]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
 light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
 
-[node name="LampuDinding2" type="Node3D" parent="Pencahayaan" unique_id=1064923571]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -4.85)
+[node name="LampuRak2" type="Node3D" parent="Pencahayaan" unique_id=1411937068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, -4.55)
 
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding2" unique_id=1697606305 instance=ExtResource("6_f2uhy")]
+[node name="lampu" parent="Pencahayaan/LampuRak2" unique_id=779330689 instance=ExtResource("5_4gvs7")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding2" unique_id=2068808290]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak2" unique_id=297005356]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
 light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
 
-[node name="LampuDinding3" type="Node3D" parent="Pencahayaan" unique_id=468081770]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.85, 1, 0.5)
+[node name="LampuRak3" type="Node3D" parent="Pencahayaan" unique_id=540986788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.95, -4.55)
 
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding3" unique_id=1904753368 instance=ExtResource("6_f2uhy")]
+[node name="lampu" parent="Pencahayaan/LampuRak3" unique_id=700590295 instance=ExtResource("5_4gvs7")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding3" unique_id=1115381815]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak3" unique_id=2041735549]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
 light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
 
-[node name="LampuDinding4" type="Node3D" parent="Pencahayaan" unique_id=879264766]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.85, 1, 0.5)
+[node name="LampuRak4" type="Node3D" parent="Pencahayaan" unique_id=258028895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.95, -2.2)
 
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding4" unique_id=2047068646 instance=ExtResource("6_f2uhy")]
+[node name="lampu" parent="Pencahayaan/LampuRak4" unique_id=2132742058 instance=ExtResource("5_4gvs7")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding4" unique_id=1469833381]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak4" unique_id=1912146518]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
 light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
+
+[node name="LampuRak5" type="Node3D" parent="Pencahayaan" unique_id=1364615815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.95, 0.4)
+
+[node name="lampu" parent="Pencahayaan/LampuRak5" unique_id=233861664 instance=ExtResource("5_4gvs7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak5" unique_id=449413113]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
+
+[node name="LampuRak6" type="Node3D" parent="Pencahayaan" unique_id=1690661033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.95, 3)
+
+[node name="lampu" parent="Pencahayaan/LampuRak6" unique_id=1516483559 instance=ExtResource("5_4gvs7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak6" unique_id=384564613]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
+
+[node name="LampuRak7" type="Node3D" parent="Pencahayaan" unique_id=123515784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.95, -2.2)
+
+[node name="lampu" parent="Pencahayaan/LampuRak7" unique_id=204178794 instance=ExtResource("5_4gvs7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak7" unique_id=1283693108]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
+
+[node name="LampuRak8" type="Node3D" parent="Pencahayaan" unique_id=662747186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.95, 0.4)
+
+[node name="lampu" parent="Pencahayaan/LampuRak8" unique_id=1196690752 instance=ExtResource("5_4gvs7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak8" unique_id=117356678]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
+
+[node name="LampuRak9" type="Node3D" parent="Pencahayaan" unique_id=936193518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.95, 3)
+
+[node name="lampu" parent="Pencahayaan/LampuRak9" unique_id=292323214 instance=ExtResource("5_4gvs7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuRak9" unique_id=656558248]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.02, 0)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 4.0
+spot_range = 4.0
+spot_angle = 65.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=465668954]
 environment = SubResource("Environment_f2uhy")
+
+[node name="PanelDinding" type="Node3D" parent="." unique_id=684921766]
+transform = Transform3D(1, 0, 0, 0, 1.17, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Selatan" type="Node3D" parent="PanelDinding" unique_id=899097032]
+
+[node name="PanelAtas" parent="PanelDinding/Selatan" unique_id=668586686 instance=ExtResource("6_4svcx")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/PanelAtas" index="0" unique_id=1968564090]
+surface_material_override/0 = SubResource("StandardMaterial3D_oag56")
+
+[node name="Panel1" parent="PanelDinding/Selatan" unique_id=1324360173 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel1" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="Panel2" parent="PanelDinding/Selatan" unique_id=1341202472 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel2" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="Panel3" parent="PanelDinding/Selatan" unique_id=643324322 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-0.5, 0, -1.509958e-07, 0, 1, 0, 7.54979e-08, 0, -1, 2, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel3" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="Panel4" parent="PanelDinding/Selatan" unique_id=1197607673 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-0.5, 0, -1.509958e-07, 0, 1, 0, 7.54979e-08, 0, -1, -1, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel4" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="Panel5" parent="PanelDinding/Selatan" unique_id=1443257780 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel5" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="Panel6" parent="PanelDinding/Selatan" unique_id=426782800 instance=ExtResource("8_c4ewy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 0, 4.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel6" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_hspko")
+
+[node name="TutupAtasPintuMasuk" type="Node3D" parent="." unique_id=657890663]
+
+[node name="TutupAtas1" type="CSGBox3D" parent="TutupAtasPintuMasuk" unique_id=735190811]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, -0.92, 2.92, 4.81)
+size = Vector3(0.65, 0.5, 0.12)
+material = SubResource("StandardMaterial3D_ke78j")
+
+[node name="TutupAtas2" type="CSGBox3D" parent="TutupAtasPintuMasuk" unique_id=1770998197]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.92, 2.92, 4.81)
+size = Vector3(0.65, 0.5, 0.12)
+material = SubResource("StandardMaterial3D_ke78j")
+
+[node name="ArchwayMasuk" parent="." unique_id=254446798 instance=ExtResource("9_4svcx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.8)
+
+[editable path="PanelDinding/Selatan/PanelAtas"]
+[editable path="PanelDinding/Selatan/Panel1"]
+[editable path="PanelDinding/Selatan/Panel2"]
+[editable path="PanelDinding/Selatan/Panel3"]
+[editable path="PanelDinding/Selatan/Panel4"]
+[editable path="PanelDinding/Selatan/Panel5"]
+[editable path="PanelDinding/Selatan/Panel6"]
