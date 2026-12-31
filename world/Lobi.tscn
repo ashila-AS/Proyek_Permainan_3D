@@ -7,6 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://8myakxnwu81o" path="res://assets/Rainissa/glb/meja_resepsionis.glb" id="5_3fjlf"]
 [ext_resource type="PackedScene" uid="uid://c82ii6vtn5m6k" path="res://assets/Rainissa/glb/rak_surat.glb" id="6_fjwoi"]
 [ext_resource type="PackedScene" uid="uid://dd2hfvfttphy6" path="res://assets/Rainissa/glb/bangku.glb" id="7_mr22a"]
+[ext_resource type="PackedScene" uid="uid://tcyqufx2jth3" path="res://assets/external/wall_cream_2m.glb" id="8_tdfnd"]
+[ext_resource type="Texture2D" uid="uid://dme2ireof2t4a" path="res://assets/external/wall_creamblue_2m_T_wall_cream_2m.png" id="9_vomnn"]
+[ext_resource type="PackedScene" uid="uid://di4gpq4rhax68" path="res://assets/Rainissa/glb/wall_cream_atas_2m.glb" id="10_u4l5n"]
+[ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="11_udq05"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tdfnd"]
+size = Vector3(1.8, 2.8, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrivr"]
 albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
@@ -37,13 +44,39 @@ data = PackedVector3Array(-0.79999995, 0.35999998, 0.25, -0.79999995, 0.45999998
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vomnn"]
 data = PackedVector3Array(-0.79999995, 0.35999998, 0.25, -0.79999995, 0.45999998, -0.25, -0.79999995, 0.45999998, 0.25, -0.79999995, 0.35999998, 0.25, -0.79999995, 0.35999998, -0.25, -0.79999995, 0.45999998, -0.25, -0.79999995, 0.35999998, -0.25, 0.79999995, 0.45999998, -0.25, -0.79999995, 0.45999998, -0.25, -0.79999995, 0.35999998, -0.25, 0.79999995, 0.35999998, -0.25, 0.79999995, 0.45999998, -0.25, 0.79999995, 0.35999998, -0.25, 0.79999995, 0.45999998, 0.25, 0.79999995, 0.45999998, -0.25, 0.79999995, 0.35999998, -0.25, 0.79999995, 0.35999998, 0.25, 0.79999995, 0.45999998, 0.25, 0.79999995, 0.35999998, 0.25, -0.79999995, 0.45999998, 0.25, 0.79999995, 0.45999998, 0.25, 0.79999995, 0.35999998, 0.25, -0.79999995, 0.35999998, 0.25, -0.79999995, 0.45999998, 0.25, -0.79999995, 0.35999998, -0.25, 0.79999995, 0.35999998, 0.25, 0.79999995, 0.35999998, -0.25, -0.79999995, 0.35999998, -0.25, -0.79999995, 0.35999998, 0.25, 0.79999995, 0.35999998, 0.25, 0.79999995, 0.45999998, -0.25, -0.79999995, 0.45999998, 0.25, -0.79999995, 0.45999998, -0.25, 0.79999995, 0.45999998, -0.25, 0.79999995, 0.45999998, 0.25, -0.79999995, 0.45999998, 0.25, -0.78, 0.32999998, 0.22999999, -0.78, 0.35999998, -0.22999999, -0.78, 0.35999998, 0.22999999, -0.78, 0.32999998, 0.22999999, -0.78, 0.32999998, -0.22999999, -0.78, 0.35999998, -0.22999999, -0.78, 0.32999998, -0.22999999, 0.78, 0.35999998, -0.22999999, -0.78, 0.35999998, -0.22999999, -0.78, 0.32999998, -0.22999999, 0.78, 0.32999998, -0.22999999, 0.78, 0.35999998, -0.22999999, 0.78, 0.32999998, -0.22999999, 0.78, 0.35999998, 0.22999999, 0.78, 0.35999998, -0.22999999, 0.78, 0.32999998, -0.22999999, 0.78, 0.32999998, 0.22999999, 0.78, 0.35999998, 0.22999999, 0.78, 0.32999998, 0.22999999, -0.78, 0.35999998, 0.22999999, 0.78, 0.35999998, 0.22999999, 0.78, 0.32999998, 0.22999999, -0.78, 0.32999998, 0.22999999, -0.78, 0.35999998, 0.22999999, -0.78, 0.32999998, -0.22999999, 0.78, 0.32999998, 0.22999999, 0.78, 0.32999998, -0.22999999, -0.78, 0.32999998, -0.22999999, -0.78, 0.32999998, 0.22999999, 0.78, 0.32999998, 0.22999999, 0.78, 0.35999998, -0.22999999, -0.78, 0.35999998, 0.22999999, -0.78, 0.35999998, -0.22999999, 0.78, 0.35999998, -0.22999999, 0.78, 0.35999998, 0.22999999, -0.78, 0.35999998, 0.22999999, -0.72999996, 0, 0.22999999, -0.72999996, 0.02, 0.13, -0.72999996, 0.02, 0.22999999, -0.72999996, 0, 0.22999999, -0.72999996, 0, 0.13, -0.72999996, 0.02, 0.13, -0.72999996, 0, 0.13, -0.63, 0.02, 0.13, -0.72999996, 0.02, 0.13, -0.72999996, 0, 0.13, -0.63, 0, 0.13, -0.63, 0.02, 0.13, -0.63, 0, 0.13, -0.63, 0.02, 0.22999999, -0.63, 0.02, 0.13, -0.63, 0, 0.13, -0.63, 0, 0.22999999, -0.63, 0.02, 0.22999999, -0.63, 0, 0.22999999, -0.72999996, 0.02, 0.22999999, -0.63, 0.02, 0.22999999, -0.63, 0, 0.22999999, -0.72999996, 0, 0.22999999, -0.72999996, 0.02, 0.22999999, -0.72999996, 0, 0.13, -0.63, 0, 0.22999999, -0.63, 0, 0.13, -0.72999996, 0, 0.13, -0.72999996, 0, 0.22999999, -0.63, 0, 0.22999999, -0.63, 0.02, 0.13, -0.72999996, 0.02, 0.22999999, -0.72999996, 0.02, 0.13, -0.63, 0.02, 0.13, -0.63, 0.02, 0.22999999, -0.72999996, 0.02, 0.22999999, 0.63, 0, 0.22999999, 0.63, 0.02, 0.13, 0.63, 0.02, 0.22999999, 0.63, 0, 0.22999999, 0.63, 0, 0.13, 0.63, 0.02, 0.13, 0.63, 0, 0.13, 0.72999996, 0.02, 0.13, 0.63, 0.02, 0.13, 0.63, 0, 0.13, 0.72999996, 0, 0.13, 0.72999996, 0.02, 0.13, 0.72999996, 0, 0.13, 0.72999996, 0.02, 0.22999999, 0.72999996, 0.02, 0.13, 0.72999996, 0, 0.13, 0.72999996, 0, 0.22999999, 0.72999996, 0.02, 0.22999999, 0.72999996, 0, 0.22999999, 0.63, 0.02, 0.22999999, 0.72999996, 0.02, 0.22999999, 0.72999996, 0, 0.22999999, 0.63, 0, 0.22999999, 0.63, 0.02, 0.22999999, 0.63, 0, 0.13, 0.72999996, 0, 0.22999999, 0.72999996, 0, 0.13, 0.63, 0, 0.13, 0.63, 0, 0.22999999, 0.72999996, 0, 0.22999999, 0.72999996, 0.02, 0.13, 0.63, 0.02, 0.22999999, 0.63, 0.02, 0.13, 0.72999996, 0.02, 0.13, 0.72999996, 0.02, 0.22999999, 0.63, 0.02, 0.22999999, -0.72999996, 0, -0.13, -0.72999996, 0.02, -0.22999999, -0.72999996, 0.02, -0.13, -0.72999996, 0, -0.13, -0.72999996, 0, -0.22999999, -0.72999996, 0.02, -0.22999999, -0.72999996, 0, -0.22999999, -0.63, 0.02, -0.22999999, -0.72999996, 0.02, -0.22999999, -0.72999996, 0, -0.22999999, -0.63, 0, -0.22999999, -0.63, 0.02, -0.22999999, -0.63, 0, -0.22999999, -0.63, 0.02, -0.13, -0.63, 0.02, -0.22999999, -0.63, 0, -0.22999999, -0.63, 0, -0.13, -0.63, 0.02, -0.13, -0.63, 0, -0.13, -0.72999996, 0.02, -0.13, -0.63, 0.02, -0.13, -0.63, 0, -0.13, -0.72999996, 0, -0.13, -0.72999996, 0.02, -0.13, -0.72999996, 0, -0.22999999, -0.63, 0, -0.13, -0.63, 0, -0.22999999, -0.72999996, 0, -0.22999999, -0.72999996, 0, -0.13, -0.63, 0, -0.13, -0.63, 0.02, -0.22999999, -0.72999996, 0.02, -0.13, -0.72999996, 0.02, -0.22999999, -0.63, 0.02, -0.22999999, -0.63, 0.02, -0.13, -0.72999996, 0.02, -0.13, 0.63, 0, -0.13, 0.63, 0.02, -0.22999999, 0.63, 0.02, -0.13, 0.63, 0, -0.13, 0.63, 0, -0.22999999, 0.63, 0.02, -0.22999999, 0.63, 0, -0.22999999, 0.72999996, 0.02, -0.22999999, 0.63, 0.02, -0.22999999, 0.63, 0, -0.22999999, 0.72999996, 0, -0.22999999, 0.72999996, 0.02, -0.22999999, 0.72999996, 0, -0.22999999, 0.72999996, 0.02, -0.13, 0.72999996, 0.02, -0.22999999, 0.72999996, 0, -0.22999999, 0.72999996, 0, -0.13, 0.72999996, 0.02, -0.13, 0.72999996, 0, -0.13, 0.63, 0.02, -0.13, 0.72999996, 0.02, -0.13, 0.72999996, 0, -0.13, 0.63, 0, -0.13, 0.63, 0.02, -0.13, 0.63, 0, -0.22999999, 0.72999996, 0, -0.13, 0.72999996, 0, -0.22999999, 0.63, 0, -0.22999999, 0.63, 0, -0.13, 0.72999996, 0, -0.13, 0.72999996, 0.02, -0.22999999, 0.63, 0.02, -0.13, 0.63, 0.02, -0.22999999, 0.72999996, 0.02, -0.22999999, 0.72999996, 0.02, -0.13, 0.63, 0.02, -0.13, -0.715, 0, 0.21499999, -0.715, 0.35999998, 0.145, -0.715, 0.35999998, 0.21499999, -0.715, 0, 0.21499999, -0.715, 0, 0.145, -0.715, 0.35999998, 0.145, -0.715, 0, 0.145, -0.645, 0.35999998, 0.145, -0.715, 0.35999998, 0.145, -0.715, 0, 0.145, -0.645, 0, 0.145, -0.645, 0.35999998, 0.145, -0.645, 0, 0.145, -0.645, 0.35999998, 0.21499999, -0.645, 0.35999998, 0.145, -0.645, 0, 0.145, -0.645, 0, 0.21499999, -0.645, 0.35999998, 0.21499999, -0.645, 0, 0.21499999, -0.715, 0.35999998, 0.21499999, -0.645, 0.35999998, 0.21499999, -0.645, 0, 0.21499999, -0.715, 0, 0.21499999, -0.715, 0.35999998, 0.21499999, -0.715, 0, 0.145, -0.645, 0, 0.21499999, -0.645, 0, 0.145, -0.715, 0, 0.145, -0.715, 0, 0.21499999, -0.645, 0, 0.21499999, -0.645, 0.35999998, 0.145, -0.715, 0.35999998, 0.21499999, -0.715, 0.35999998, 0.145, -0.645, 0.35999998, 0.145, -0.645, 0.35999998, 0.21499999, -0.715, 0.35999998, 0.21499999, 0.645, 0, 0.21499999, 0.645, 0.35999998, 0.145, 0.645, 0.35999998, 0.21499999, 0.645, 0, 0.21499999, 0.645, 0, 0.145, 0.645, 0.35999998, 0.145, 0.645, 0, 0.145, 0.715, 0.35999998, 0.145, 0.645, 0.35999998, 0.145, 0.645, 0, 0.145, 0.715, 0, 0.145, 0.715, 0.35999998, 0.145, 0.715, 0, 0.145, 0.715, 0.35999998, 0.21499999, 0.715, 0.35999998, 0.145, 0.715, 0, 0.145, 0.715, 0, 0.21499999, 0.715, 0.35999998, 0.21499999, 0.715, 0, 0.21499999, 0.645, 0.35999998, 0.21499999, 0.715, 0.35999998, 0.21499999, 0.715, 0, 0.21499999, 0.645, 0, 0.21499999, 0.645, 0.35999998, 0.21499999, 0.645, 0, 0.145, 0.715, 0, 0.21499999, 0.715, 0, 0.145, 0.645, 0, 0.145, 0.645, 0, 0.21499999, 0.715, 0, 0.21499999, 0.715, 0.35999998, 0.145, 0.645, 0.35999998, 0.21499999, 0.645, 0.35999998, 0.145, 0.715, 0.35999998, 0.145, 0.715, 0.35999998, 0.21499999, 0.645, 0.35999998, 0.21499999, -0.715, 0, -0.145, -0.715, 0.35999998, -0.21499999, -0.715, 0.35999998, -0.145, -0.715, 0, -0.145, -0.715, 0, -0.21499999, -0.715, 0.35999998, -0.21499999, -0.715, 0, -0.21499999, -0.645, 0.35999998, -0.21499999, -0.715, 0.35999998, -0.21499999, -0.715, 0, -0.21499999, -0.645, 0, -0.21499999, -0.645, 0.35999998, -0.21499999, -0.645, 0, -0.21499999, -0.645, 0.35999998, -0.145, -0.645, 0.35999998, -0.21499999, -0.645, 0, -0.21499999, -0.645, 0, -0.145, -0.645, 0.35999998, -0.145, -0.645, 0, -0.145, -0.715, 0.35999998, -0.145, -0.645, 0.35999998, -0.145, -0.645, 0, -0.145, -0.715, 0, -0.145, -0.715, 0.35999998, -0.145, -0.715, 0, -0.21499999, -0.645, 0, -0.145, -0.645, 0, -0.21499999, -0.715, 0, -0.21499999, -0.715, 0, -0.145, -0.645, 0, -0.145, -0.645, 0.35999998, -0.21499999, -0.715, 0.35999998, -0.145, -0.715, 0.35999998, -0.21499999, -0.645, 0.35999998, -0.21499999, -0.645, 0.35999998, -0.145, -0.715, 0.35999998, -0.145, 0.645, 0, -0.145, 0.645, 0.35999998, -0.21499999, 0.645, 0.35999998, -0.145, 0.645, 0, -0.145, 0.645, 0, -0.21499999, 0.645, 0.35999998, -0.21499999, 0.645, 0, -0.21499999, 0.715, 0.35999998, -0.21499999, 0.645, 0.35999998, -0.21499999, 0.645, 0, -0.21499999, 0.715, 0, -0.21499999, 0.715, 0.35999998, -0.21499999, 0.715, 0, -0.21499999, 0.715, 0.35999998, -0.145, 0.715, 0.35999998, -0.21499999, 0.715, 0, -0.21499999, 0.715, 0, -0.145, 0.715, 0.35999998, -0.145, 0.715, 0, -0.145, 0.645, 0.35999998, -0.145, 0.715, 0.35999998, -0.145, 0.715, 0, -0.145, 0.645, 0, -0.145, 0.645, 0.35999998, -0.145, 0.645, 0, -0.21499999, 0.715, 0, -0.145, 0.715, 0, -0.21499999, 0.645, 0, -0.21499999, 0.645, 0, -0.145, 0.715, 0, -0.145, 0.715, 0.35999998, -0.21499999, 0.645, 0.35999998, -0.145, 0.645, 0.35999998, -0.21499999, 0.715, 0.35999998, -0.21499999, 0.715, 0.35999998, -0.145, 0.645, 0.35999998, -0.145, -0.68, 0.12, 0.02, -0.68, 0.16, -0.02, -0.68, 0.16, 0.02, -0.68, 0.12, 0.02, -0.68, 0.12, -0.02, -0.68, 0.16, -0.02, -0.68, 0.12, -0.02, 0.68, 0.16, -0.02, -0.68, 0.16, -0.02, -0.68, 0.12, -0.02, 0.68, 0.12, -0.02, 0.68, 0.16, -0.02, 0.68, 0.12, -0.02, 0.68, 0.16, 0.02, 0.68, 0.16, -0.02, 0.68, 0.12, -0.02, 0.68, 0.12, 0.02, 0.68, 0.16, 0.02, 0.68, 0.12, 0.02, -0.68, 0.16, 0.02, 0.68, 0.16, 0.02, 0.68, 0.12, 0.02, -0.68, 0.12, 0.02, -0.68, 0.16, 0.02, -0.68, 0.12, -0.02, 0.68, 0.12, 0.02, 0.68, 0.12, -0.02, -0.68, 0.12, -0.02, -0.68, 0.12, 0.02, 0.68, 0.12, 0.02, 0.68, 0.16, -0.02, -0.68, 0.16, 0.02, -0.68, 0.16, -0.02, 0.68, 0.16, -0.02, 0.68, 0.16, 0.02, -0.68, 0.16, 0.02, -0.7, 0.12, 0.17999999, -0.7, 0.16, -0.17999999, -0.7, 0.16, 0.17999999, -0.7, 0.12, 0.17999999, -0.7, 0.12, -0.17999999, -0.7, 0.16, -0.17999999, -0.7, 0.12, -0.17999999, -0.65999997, 0.16, -0.17999999, -0.7, 0.16, -0.17999999, -0.7, 0.12, -0.17999999, -0.65999997, 0.12, -0.17999999, -0.65999997, 0.16, -0.17999999, -0.65999997, 0.12, -0.17999999, -0.65999997, 0.16, 0.17999999, -0.65999997, 0.16, -0.17999999, -0.65999997, 0.12, -0.17999999, -0.65999997, 0.12, 0.17999999, -0.65999997, 0.16, 0.17999999, -0.65999997, 0.12, 0.17999999, -0.7, 0.16, 0.17999999, -0.65999997, 0.16, 0.17999999, -0.65999997, 0.12, 0.17999999, -0.7, 0.12, 0.17999999, -0.7, 0.16, 0.17999999, -0.7, 0.12, -0.17999999, -0.65999997, 0.12, 0.17999999, -0.65999997, 0.12, -0.17999999, -0.7, 0.12, -0.17999999, -0.7, 0.12, 0.17999999, -0.65999997, 0.12, 0.17999999, -0.65999997, 0.16, -0.17999999, -0.7, 0.16, 0.17999999, -0.7, 0.16, -0.17999999, -0.65999997, 0.16, -0.17999999, -0.65999997, 0.16, 0.17999999, -0.7, 0.16, 0.17999999, 0.65999997, 0.12, 0.17999999, 0.65999997, 0.16, -0.17999999, 0.65999997, 0.16, 0.17999999, 0.65999997, 0.12, 0.17999999, 0.65999997, 0.12, -0.17999999, 0.65999997, 0.16, -0.17999999, 0.65999997, 0.12, -0.17999999, 0.7, 0.16, -0.17999999, 0.65999997, 0.16, -0.17999999, 0.65999997, 0.12, -0.17999999, 0.7, 0.12, -0.17999999, 0.7, 0.16, -0.17999999, 0.7, 0.12, -0.17999999, 0.7, 0.16, 0.17999999, 0.7, 0.16, -0.17999999, 0.7, 0.12, -0.17999999, 0.7, 0.12, 0.17999999, 0.7, 0.16, 0.17999999, 0.7, 0.12, 0.17999999, 0.65999997, 0.16, 0.17999999, 0.7, 0.16, 0.17999999, 0.7, 0.12, 0.17999999, 0.65999997, 0.12, 0.17999999, 0.65999997, 0.16, 0.17999999, 0.65999997, 0.12, -0.17999999, 0.7, 0.12, 0.17999999, 0.7, 0.12, -0.17999999, 0.65999997, 0.12, -0.17999999, 0.65999997, 0.12, 0.17999999, 0.7, 0.12, 0.17999999, 0.7, 0.16, -0.17999999, 0.65999997, 0.16, 0.17999999, 0.65999997, 0.16, -0.17999999, 0.7, 0.16, -0.17999999, 0.7, 0.16, 0.17999999, 0.65999997, 0.16, 0.17999999)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6oan"]
+albedo_texture = ExtResource("9_vomnn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rdbpw"]
+albedo_texture = ExtResource("9_vomnn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ay4iq"]
+albedo_texture = ExtResource("9_vomnn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx4pu"]
+albedo_texture = ExtResource("9_vomnn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tt5p4"]
+albedo_texture = ExtResource("9_vomnn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n5hh5"]
+albedo_color = Color(0.6117647, 0.54901963, 0.41960785, 1)
+roughness = 0.85
+
 [node name="Lobi" type="Node3D" unique_id=485360473]
 
 [node name="PintuMasuk" parent="." unique_id=1524084808 instance=ExtResource("1_vl2as")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
+[node name="Kunci" type="StaticBody3D" parent="PintuMasuk" unique_id=1565785177 groups=["kunci_pintu"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PintuMasuk/Kunci" unique_id=218347521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_tdfnd")
+
 [node name="PintuKeLevel1" parent="." unique_id=2024510543 instance=ExtResource("1_vl2as")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+visible = false
 
 [node name="Lantai" type="CSGBox3D" parent="." unique_id=351739623 groups=["lantai_marmer"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -56,12 +89,12 @@ use_collision = true
 
 [node name="DindingUtara" type="CSGBox3D" parent="Dinding" unique_id=233991004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -4)
-size = Vector3(8, 4.5, 0.2)
+size = Vector3(8.2, 4.5, 0.2)
 material = ExtResource("2_8mjqt")
 
 [node name="DindingSelatan" type="CSGBox3D" parent="Dinding" unique_id=1493015827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4)
-size = Vector3(8, 4.5, 0.2)
+size = Vector3(8.2, 4.5, 0.2)
 material = ExtResource("2_8mjqt")
 
 [node name="DindingBarat" type="CSGBox3D" parent="Dinding" unique_id=487774477]
@@ -104,7 +137,7 @@ material = ExtResource("2_8mjqt")
 
 [node name="LangitLangit" type="CSGBox3D" parent="Dinding" unique_id=1513309038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
-size = Vector3(8, 0.2, 8)
+size = Vector3(8.2, 0.2, 8.2)
 material = ExtResource("2_8mjqt")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2030352444]
@@ -119,7 +152,7 @@ omni_range = 10.0
 omni_attenuation = 0.5
 
 [node name="LampuDinding1" type="Node3D" parent="." unique_id=425318883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1, -3.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, -3.85)
 
 [node name="lampu_dinding" parent="LampuDinding1" unique_id=1626986128 instance=ExtResource("3_3fjlf")]
 
@@ -130,7 +163,7 @@ light_energy = 5.0
 spot_range = 7.0
 
 [node name="LampuDinding2" type="Node3D" parent="." unique_id=1516233388]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, -3.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -3.85)
 
 [node name="lampu_dinding" parent="LampuDinding2" unique_id=2108748186 instance=ExtResource("3_3fjlf")]
 
@@ -140,8 +173,30 @@ light_color = Color(1, 0.88235295, 0.65882355, 1)
 light_energy = 5.0
 spot_range = 7.0
 
+[node name="LampuDinding3" type="Node3D" parent="." unique_id=630394183]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5, 1.5, 3.85)
+
+[node name="lampu_dinding" parent="LampuDinding3" unique_id=1260312711 instance=ExtResource("3_3fjlf")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LampuDinding3" unique_id=2108285165]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 5.0
+spot_range = 7.0
+
+[node name="LampuDinding4" type="Node3D" parent="." unique_id=891765301]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.5, 1.5, 3.85)
+
+[node name="lampu_dinding" parent="LampuDinding4" unique_id=1090457147 instance=ExtResource("3_3fjlf")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LampuDinding4" unique_id=2004842625]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
+light_color = Color(1, 0.88235295, 0.65882355, 1)
+light_energy = 5.0
+spot_range = 7.0
+
 [node name="TitikMuncul" type="Marker3D" parent="." unique_id=1233424292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.8)
 
 [node name="PemicuKeLevel1" type="Area3D" parent="." unique_id=1636553972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4.5)
@@ -160,7 +215,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5
 shape = SubResource("ConcavePolygonShape3D_3fjlf")
 
 [node name="RakSurat" parent="." unique_id=797297089 instance=ExtResource("6_fjwoi")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.7, 0, 0.4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, 0.4)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="RakSurat/rak_surat" parent_id_path=PackedInt32Array(797297089, 2126842493) index="0" unique_id=59716848]
 
@@ -191,8 +246,177 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -3.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku3/bangku/StaticBody3D" unique_id=1842745893]
 shape = SubResource("ConcavePolygonShape3D_vomnn")
 
+[node name="PanelDinding" type="Node3D" parent="." unique_id=229763771]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Utara" type="Node3D" parent="PanelDinding" unique_id=131123985]
+
+[node name="Panel1" parent="PanelDinding/Utara" unique_id=1324360173 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel1" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_k6oan")
+
+[node name="Panel2" parent="PanelDinding/Utara" unique_id=1592141497 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel2" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="Panel3" parent="PanelDinding/Utara" unique_id=94275082 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-0.5, 0, -8.742278e-08, 0, 1, 0, 4.371139e-08, 0, -1, -1, 0, 3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel3" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="Panel4" parent="PanelDinding/Utara" unique_id=1730355942 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel4" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="PanelAtas" parent="PanelDinding/Utara" unique_id=668586686 instance=ExtResource("10_u4l5n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Utara/PanelAtas" index="0" unique_id=1968564090]
+surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
+
+[node name="Selatan" type="Node3D" parent="PanelDinding" unique_id=143822866]
+
+[node name="Panel1" parent="PanelDinding/Selatan" unique_id=1531355060 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel1" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_k6oan")
+
+[node name="Panel2" parent="PanelDinding/Selatan" unique_id=202490722 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-0.5, 0, -8.742278e-08, 0, 1, 0, 4.371139e-08, 0, -1, 2, 0, 3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel2" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="Panel3" parent="PanelDinding/Selatan" unique_id=748196508 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel3" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="Panel4" parent="PanelDinding/Selatan" unique_id=349013826 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, 3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel4" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
+
+[node name="PanelAtas" parent="PanelDinding/Selatan" unique_id=680289761 instance=ExtResource("10_u4l5n")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, 3.85)
+
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/PanelAtas" index="0" unique_id=1968564090]
+surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
+
+[node name="Barat" type="Node3D" parent="PanelDinding" unique_id=1803907175]
+
+[node name="Panel1" parent="PanelDinding/Barat" unique_id=1459193245 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 4)
+
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel1" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
+
+[node name="Panel2" parent="PanelDinding/Barat" unique_id=579119569 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 2)
+
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel2" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
+
+[node name="Panel3" parent="PanelDinding/Barat" unique_id=1791879246 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 0)
+
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel3" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
+
+[node name="Panel4" parent="PanelDinding/Barat" unique_id=553311908 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, -2)
+
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel4" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
+
+[node name="Timur" type="Node3D" parent="PanelDinding" unique_id=2125068897]
+
+[node name="Panel1" parent="PanelDinding/Timur" unique_id=1595325117 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, -4)
+
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel1" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
+
+[node name="Panel2" parent="PanelDinding/Timur" unique_id=1935698683 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, -2)
+
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel2" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
+
+[node name="Panel4" parent="PanelDinding/Timur" unique_id=117864908 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, 0)
+
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel4" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
+
+[node name="Panel5" parent="PanelDinding/Timur" unique_id=1892915183 instance=ExtResource("8_tdfnd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, 2)
+
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel5" index="0" unique_id=452819097]
+surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
+
+[node name="ArchwayMasuk" parent="." unique_id=254446798 instance=ExtResource("11_udq05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.8)
+
+[node name="ArchwayKeLevel1" parent="." unique_id=242485988 instance=ExtResource("11_udq05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
+
+[node name="TutupAtasPintuKeLevel1" type="Node3D" parent="." unique_id=1265055623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.85)
+
+[node name="TutupAtas1" type="CSGBox3D" parent="TutupAtasPintuKeLevel1" unique_id=601153312]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -1, 2.75, 0.03)
+size = Vector3(0.5, 0.4, 0.12)
+material = SubResource("StandardMaterial3D_n5hh5")
+
+[node name="TutupAtas2" type="CSGBox3D" parent="TutupAtasPintuKeLevel1" unique_id=1225506600]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1, 2.75, 0.03)
+size = Vector3(0.5, 0.4, 0.12)
+material = SubResource("StandardMaterial3D_n5hh5")
+
+[node name="TutupAtasPintuMasuk2" type="Node3D" parent="." unique_id=1518123411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.85)
+
+[node name="TutupAtas1" type="CSGBox3D" parent="TutupAtasPintuMasuk2" unique_id=642774471]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -1, 2.75, 0.03)
+size = Vector3(0.5, 0.4, 0.12)
+material = SubResource("StandardMaterial3D_n5hh5")
+
+[node name="TutupAtas2" type="CSGBox3D" parent="TutupAtasPintuMasuk2" unique_id=446495981]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1, 2.75, 0.03)
+size = Vector3(0.5, 0.4, 0.12)
+material = SubResource("StandardMaterial3D_n5hh5")
+
 [editable path="MejaResepsionis"]
 [editable path="RakSurat"]
 [editable path="Bangku1"]
 [editable path="Bangku2"]
 [editable path="Bangku3"]
+[editable path="PanelDinding/Utara/Panel1"]
+[editable path="PanelDinding/Utara/Panel2"]
+[editable path="PanelDinding/Utara/Panel3"]
+[editable path="PanelDinding/Utara/Panel4"]
+[editable path="PanelDinding/Utara/PanelAtas"]
+[editable path="PanelDinding/Selatan/Panel1"]
+[editable path="PanelDinding/Selatan/Panel2"]
+[editable path="PanelDinding/Selatan/Panel3"]
+[editable path="PanelDinding/Selatan/Panel4"]
+[editable path="PanelDinding/Selatan/PanelAtas"]
+[editable path="PanelDinding/Barat/Panel1"]
+[editable path="PanelDinding/Barat/Panel2"]
+[editable path="PanelDinding/Barat/Panel3"]
+[editable path="PanelDinding/Barat/Panel4"]
+[editable path="PanelDinding/Timur/Panel1"]
+[editable path="PanelDinding/Timur/Panel2"]
+[editable path="PanelDinding/Timur/Panel4"]
+[editable path="PanelDinding/Timur/Panel5"]

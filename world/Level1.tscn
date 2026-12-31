@@ -17,7 +17,7 @@ albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
 roughness = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
-size = Vector3(1.76, 2, 0.2)
+size = Vector3(1.8, 2.8, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13qdw"]
 size = Vector3(1.25, 1.85, 0.45)
@@ -140,16 +140,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 visible = false
 
+[node name="Kunci" type="StaticBody3D" parent="PintuMasuk" unique_id=702176376 groups=["kunci_pintu"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PintuMasuk/Kunci" unique_id=1924294526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_xrivr")
+
 [node name="PintuKeAula" type="Node3D" parent="." unique_id=193623891]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, 0)
-visible = false
 
 [node name="Model" parent="PintuKeAula" unique_id=1734628170 instance=ExtResource("1_shgtp")]
+visible = false
 
-[node name="Kunci" type="StaticBody3D" parent="PintuKeAula" unique_id=845332873]
+[node name="Kunci" type="StaticBody3D" parent="PintuKeAula" unique_id=845332873 groups=["kunci_pintu"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PintuKeAula/Kunci" unique_id=13124567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="LangitLangit" type="CSGBox3D" parent="." unique_id=569770541]
@@ -274,6 +280,7 @@ environment = SubResource("Environment_xrivr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1, 0)
 script = ExtResource("7_fub7i")
 Tujuan = "Aula"
+Aktif = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PemicuKeAula" unique_id=1614889436]
 shape = SubResource("BoxShape3D_jgemf")

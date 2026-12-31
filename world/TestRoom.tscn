@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dnxfx7hsn5g5f" path="res://world/Player.tscn" id="1_ma0tf"]
 [ext_resource type="Script" uid="uid://cptsxob3cnaqk" path="res://world/scripts/ObjekUji.cs" id="2_dgewu"]
-[ext_resource type="PackedScene" uid="uid://bujbvdcgflt5y" path="res://world/Level3.tscn" id="2_ydbys"]
+[ext_resource type="PackedScene" uid="uid://cdy8ctek62iek" path="res://world/Aula.tscn" id="2_ydbys"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
 
@@ -18,7 +18,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.5)
 BolehLompat = true
 
-[node name="Level3" parent="." unique_id=556098442 instance=ExtResource("2_ydbys")]
+[node name="Aula" parent="." unique_id=1367300598 instance=ExtResource("2_ydbys")]
 
 [node name="ObjekUji" type="StaticBody3D" parent="." unique_id=866525897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)

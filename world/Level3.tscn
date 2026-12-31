@@ -18,6 +18,9 @@ roughness = 0.3
 albedo_color = Color(0.10980392, 0.14117648, 0.21960784, 1)
 roughness = 0.9
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4svcx"]
+size = Vector3(1.8, 2.8, 0.3)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_4gvs7"]
 size = Vector3(9.24, 4.5, 0.75)
 
@@ -127,6 +130,12 @@ material = SubResource("StandardMaterial3D_f2uhy")
 [node name="PintuMasuk" parent="." unique_id=296913890 instance=ExtResource("2_3hdjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 visible = false
+
+[node name="Kunci" type="StaticBody3D" parent="PintuMasuk" unique_id=1938510796 groups=["kunci_pintu"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PintuMasuk/Kunci" unique_id=799860477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_4svcx")
 
 [node name="Properti" type="Node3D" parent="." unique_id=698303845]
 
