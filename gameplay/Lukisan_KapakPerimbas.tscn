@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cpmmq556sw1r7"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_inpm4"]
+[ext_resource type="PackedScene" uid="uid://c5qwymhf6grof" path="res://assets/Ashila/glb/kapak_perimbas.glb" id="2_inpm4"]
+
+[node name="Lukisan_KapakPerimbas" type="Node3D" unique_id=1098395517]
+script = ExtResource("1_inpm4")
+Id = "kapak_perimbas"
+BisaDiambil = true
+
+[node name="kapak_perimbas" parent="." unique_id=915293466 instance=ExtResource("2_inpm4")]

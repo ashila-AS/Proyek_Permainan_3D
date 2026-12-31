@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c75mxk8kq75j0"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_ulu5k"]
+[ext_resource type="PackedScene" uid="uid://cp6np0rvgvqfi" path="res://assets/Ashila/glb/lancipan_tulang.glb" id="2_ulu5k"]
+
+[node name="Lukisan_LancipatanTulang" type="Node3D" unique_id=1098395517]
+script = ExtResource("1_ulu5k")
+Id = "lancipan_tulang"
+
+[node name="lancipan_tulang" parent="." unique_id=2112802254 instance=ExtResource("2_ulu5k")]

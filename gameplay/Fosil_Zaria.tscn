@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cuvqlcgaymy27"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://sjj2lkhfenon" path="res://assets/Ashila/glb/zaria_acuticarinata.glb" id="2"]
+
+[node name="Fosil_Zaria" type="Node3D" unique_id=677128671]
+script = ExtResource("1")
+Id = "zaria"
+
+[node name="zaria_acuticarinata" parent="." unique_id=817717296 instance=ExtResource("2")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0.008, 0, 0)

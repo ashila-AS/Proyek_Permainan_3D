@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://q24a11n48ch7"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_vlii8"]
+[ext_resource type="PackedScene" uid="uid://s0t32fkh4woq" path="res://assets/Hasya/glb/palu_batu.glb" id="2_vlii8"]
+
+[node name="Lukisan_PaluBatu" type="Node3D" unique_id=1098395517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+script = ExtResource("1_vlii8")
+Id = "palu_batu"
+
+[node name="palu_batu" parent="." unique_id=1017164168 instance=ExtResource("2_vlii8")]

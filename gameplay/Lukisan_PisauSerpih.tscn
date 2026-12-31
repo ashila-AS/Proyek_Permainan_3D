@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://kf30sbnakrmg"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_cvff5"]
+[ext_resource type="PackedScene" uid="uid://b53x01b04jp4v" path="res://assets/Hasya/glb/pisau_serpih.glb" id="2_cvff5"]
+
+[node name="Lukisan_PisauSerpih" type="Node3D" unique_id=1098395517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+script = ExtResource("1_cvff5")
+Id = "pisau_serpih"
+
+[node name="pisau_serpih" parent="." unique_id=815395273 instance=ExtResource("2_cvff5")]

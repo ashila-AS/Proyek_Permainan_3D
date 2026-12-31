@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dt8gw10ejctv6"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_i7fpi"]
+[ext_resource type="PackedScene" uid="uid://dyy7bur5ri2tu" path="res://assets/Ashila/glb/mata_panah_batu.glb" id="2_kb1ya"]
+
+[node name="Lukisan_MataPanah" type="Node3D" unique_id=1098395517]
+script = ExtResource("1_i7fpi")
+Id = "mata_panah_batu"
+BisaDiambil = true
+
+[node name="mata_panah_batu" parent="." unique_id=1126222916 instance=ExtResource("2_kb1ya")]

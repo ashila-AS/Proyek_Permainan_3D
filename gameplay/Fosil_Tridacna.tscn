@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cwkuq7r5j4sf8"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://lm3p1hgo5xl0" path="res://assets/Ashila/glb/cangkang_kima.glb" id="2_y5l4s"]
+
+[node name="Fosil_Tridacna" type="Node3D" unique_id=1189540241]
+script = ExtResource("1")
+Id = "tridacna"
+
+[node name="cangkang_kima" parent="." unique_id=1427038645 instance=ExtResource("2_y5l4s")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, -0.014)

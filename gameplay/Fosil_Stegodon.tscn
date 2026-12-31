@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://1s45ia10a68s"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://con63wtgcprt7" path="res://assets/Ashila/glb/fragmen_stegodon.glb" id="2"]
+
+[node name="Fosil_Stegodon" type="Node3D" unique_id=1317647162]
+script = ExtResource("1")
+Id = "stegodon"
+
+[node name="fragmen_stegodon" parent="." unique_id=2101712459 instance=ExtResource("2")]
+transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, -0.001, 0, -0.01)

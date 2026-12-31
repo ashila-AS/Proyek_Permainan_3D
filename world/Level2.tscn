@@ -2,15 +2,31 @@
 
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="1_bof57"]
 [ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="2_vx37q"]
-[ext_resource type="PackedScene" uid="uid://d4hmbycl0bqw1" path="res://assets/Rainissa/glb/rak.glb" id="3_e5pvt"]
-[ext_resource type="PackedScene" uid="uid://dd2hfvfttphy6" path="res://assets/Rainissa/glb/bangku.glb" id="4_ltsb8"]
-[ext_resource type="PackedScene" uid="uid://ptlkdptevwfc" path="res://assets/Rainissa/glb/tiang_pembatas.glb" id="5_3fqu4"]
-[ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="6_ltsb8"]
 [ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="7_3fqu4"]
 [ext_resource type="PackedScene" uid="uid://tcyqufx2jth3" path="res://assets/external/wall_cream_2m.glb" id="8_cwnmt"]
 [ext_resource type="Texture2D" uid="uid://dme2ireof2t4a" path="res://assets/external/wall_creamblue_2m_T_wall_cream_2m.png" id="9_no2ai"]
 [ext_resource type="PackedScene" uid="uid://di4gpq4rhax68" path="res://assets/Rainissa/glb/wall_cream_atas_2m.glb" id="10_3tjfv"]
 [ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="11_n325j"]
+[ext_resource type="PackedScene" uid="uid://b1su03ssn55c6" path="res://gameplay/SlotFosil.tscn" id="10_slot"]
+[ext_resource type="PackedScene" path="res://gameplay/PembatasLevel2.tscn" id="11_pagar"]
+[ext_resource type="PackedScene" uid="uid://5hudjee77fh2" path="res://gameplay/MejaPembatas.tscn" id="12_meja"]
+[ext_resource type="PackedScene" uid="uid://wr8o20euo4pd" path="res://gameplay/Fosil_Femur.tscn" id="f_femur"]
+[ext_resource type="PackedScene" uid="uid://vei701wlbal6" path="res://gameplay/Fosil_Geraham.tscn" id="f_geraham"]
+[ext_resource type="PackedScene" uid="uid://c57g2kx3gc755" path="res://gameplay/Fosil_Metacarpal.tscn" id="f_metacarpal"]
+[ext_resource type="PackedScene" uid="uid://bcvuexr7kxprp" path="res://gameplay/Fosil_RahangAtas.tscn" id="f_rahang_atas"]
+[ext_resource type="PackedScene" uid="uid://ujx6q18445hl" path="res://gameplay/Fosil_RahangBawah.tscn" id="f_rahang_bawah"]
+[ext_resource type="PackedScene" uid="uid://c45dl0fdugpe" path="res://gameplay/Fosil_Skullcap.tscn" id="f_skullcap"]
+[ext_resource type="PackedScene" uid="uid://1s45ia10a68s" path="res://gameplay/Fosil_Stegodon.tscn" id="f_stegodon"]
+[ext_resource type="PackedScene" uid="uid://cwkuq7r5j4sf8" path="res://gameplay/Fosil_Tridacna.tscn" id="f_tridacna"]
+[ext_resource type="PackedScene" uid="uid://cuvqlcgaymy27" path="res://gameplay/Fosil_Zaria.tscn" id="f_zaria"]
+[ext_resource type="PackedScene" uid="uid://h1k08jhnqvhs" path="res://assets/Hasya/glb/papan_info_femur.glb" id="p_femur"]
+[ext_resource type="PackedScene" uid="uid://byxcs44iwapw" path="res://assets/Hasya/glb/papan_info_gigi_geraham.glb" id="p_gigi_geraham"]
+[ext_resource type="PackedScene" uid="uid://ymys56jkwjbk" path="res://assets/Hasya/glb/papan_info_metacarpal.glb" id="p_metacarpal"]
+[ext_resource type="PackedScene" uid="uid://ba7gfbobkxchb" path="res://assets/Hasya/glb/papan_info_rahang_atas.glb" id="p_rahang_atas"]
+[ext_resource type="PackedScene" uid="uid://dgc5g3p1oxky7" path="res://assets/Hasya/glb/papan_info_rahang_bawah.glb" id="p_rahang_bawah"]
+[ext_resource type="PackedScene" uid="uid://bgq7rqem4sjwl" path="res://assets/Hasya/glb/papan_info_rahang_stegodon.glb" id="p_rahang_stegodon"]
+[ext_resource type="PackedScene" uid="uid://b40wmcj6pmuhs" path="res://assets/Hasya/glb/papan_info_tridacna.glb" id="p_tridacna"]
+[ext_resource type="PackedScene" uid="uid://cu3x6m6xtk35s" path="res://assets/Hasya/glb/papan_info_zaria.glb" id="p_zaria"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ap0w"]
 albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
@@ -22,15 +38,6 @@ size = Vector3(1.8, 2.8, 0.3)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5pvt"]
 albedo_color = Color(0.10980392, 0.14117648, 0.21960784, 1)
 roughness = 0.9
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_oi5rx"]
-size = Vector3(1.25, 1.85, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_gnmdm"]
-size = Vector3(1.6, 0.46, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lg4m8"]
-size = Vector3(1.66, 0.95, 0.26)
 
 [sub_resource type="Environment" id="Environment_ltsb8"]
 background_mode = 1
@@ -117,21 +124,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.5)
 
 [node name="TitikMeja" type="Marker3D" parent="." unique_id=752089930]
 
-[node name="TitikPedestal1" type="Marker3D" parent="." unique_id=193440115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -4)
-
-[node name="TitikPedestal2" type="Marker3D" parent="." unique_id=2107860629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0.5)
-
-[node name="TitikPedestal3" type="Marker3D" parent="." unique_id=3586910]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -4)
-
-[node name="TitikPedestal4" type="Marker3D" parent="." unique_id=9052122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0.5)
-
-[node name="TitikPedestal5" type="Marker3D" parent="." unique_id=1415969568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
-
 [node name="PintuMasuk" parent="." unique_id=296913890 instance=ExtResource("2_vx37q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 visible = false
@@ -147,80 +139,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 size = Vector3(12.2, 0.2, 10.2)
 material = SubResource("StandardMaterial3D_e5pvt")
 
-[node name="Properti" type="Node3D" parent="." unique_id=449727635]
-
-[node name="Rak1" type="StaticBody3D" parent="Properti" unique_id=1876608305]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 3.8)
-
-[node name="rak" parent="Properti/Rak1" unique_id=1738427725 instance=ExtResource("3_e5pvt")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak1" unique_id=431861326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
-shape = SubResource("BoxShape3D_oi5rx")
-
-[node name="Rak2" type="StaticBody3D" parent="Properti" unique_id=1167551440]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 3.8)
-
-[node name="rak" parent="Properti/Rak2" unique_id=1139154511 instance=ExtResource("3_e5pvt")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Rak2" unique_id=1099198022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
-shape = SubResource("BoxShape3D_oi5rx")
-
-[node name="Bangku1" type="StaticBody3D" parent="Properti" unique_id=1415689832]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 3.4)
-
-[node name="bangku" parent="Properti/Bangku1" unique_id=1607287692 instance=ExtResource("4_ltsb8")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku1" unique_id=918245959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
-shape = SubResource("BoxShape3D_gnmdm")
-
-[node name="Bangku2" type="StaticBody3D" parent="Properti" unique_id=2038416815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 3.4)
-
-[node name="bangku" parent="Properti/Bangku2" unique_id=1531479715 instance=ExtResource("4_ltsb8")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku2" unique_id=591495307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
-shape = SubResource("BoxShape3D_gnmdm")
-
-[node name="TiangPembatas1" type="StaticBody3D" parent="Properti" unique_id=759562095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.5)
-
-[node name="tiang_pembatas" parent="Properti/TiangPembatas1" unique_id=623240739 instance=ExtResource("5_3fqu4")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/TiangPembatas1" unique_id=1552576493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-shape = SubResource("BoxShape3D_lg4m8")
-
-[node name="TiangPembatas2" type="StaticBody3D" parent="Properti" unique_id=1810175573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -2.5)
-
-[node name="tiang_pembatas" parent="Properti/TiangPembatas2" unique_id=2000226489 instance=ExtResource("5_3fqu4")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/TiangPembatas2" unique_id=170565298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-shape = SubResource("BoxShape3D_lg4m8")
-
-[node name="TiangPembatas3" type="StaticBody3D" parent="Properti" unique_id=711192887]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.2, 0, 0.5)
-
-[node name="tiang_pembatas" parent="Properti/TiangPembatas3" unique_id=2092758543 instance=ExtResource("5_3fqu4")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/TiangPembatas3" unique_id=1247998755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-shape = SubResource("BoxShape3D_lg4m8")
-
-[node name="TiangPembatas4" type="StaticBody3D" parent="Properti" unique_id=364752067]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2, 0, 0.5)
-
-[node name="tiang_pembatas" parent="Properti/TiangPembatas4" unique_id=1699834665 instance=ExtResource("5_3fqu4")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/TiangPembatas4" unique_id=2133227964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
-shape = SubResource("BoxShape3D_lg4m8")
-
 [node name="Pencahayaan" type="Node3D" parent="." unique_id=1437647382]
 
 [node name="LampuRuang" type="OmniLight3D" parent="Pencahayaan" unique_id=1410036276]
@@ -230,72 +148,6 @@ light_energy = 0.5
 light_specular = 0.0
 omni_range = 15.0
 omni_attenuation = 0.5
-
-[node name="LampuDinding1" type="Node3D" parent="Pencahayaan" unique_id=1780259425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1, -4.85)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding1" unique_id=1626986128 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding1" unique_id=798806176]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
-
-[node name="LampuDinding2" type="Node3D" parent="Pencahayaan" unique_id=2132975843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, -4.85)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding2" unique_id=852091377 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding2" unique_id=813265243]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
-
-[node name="LampuDinding3" type="Node3D" parent="Pencahayaan" unique_id=1864196942]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.85, 1, 0.5)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding3" unique_id=703747522 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding3" unique_id=559025850]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
-
-[node name="LampuDinding4" type="Node3D" parent="Pencahayaan" unique_id=1000754938]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.85, 1, 0.5)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding4" unique_id=1471381306 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding4" unique_id=741808680]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
-
-[node name="LampuDinding5" type="Node3D" parent="Pencahayaan" unique_id=25213638]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4, 1, 4.85)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding5" unique_id=1544093343 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding5" unique_id=719603000]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
-
-[node name="LampuDinding6" type="Node3D" parent="Pencahayaan" unique_id=50037574]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4, 1, 4.85)
-
-[node name="lampu_dinding" parent="Pencahayaan/LampuDinding6" unique_id=155402861 instance=ExtResource("6_ltsb8")]
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Pencahayaan/LampuDinding6" unique_id=964440903]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.2, 0.35)
-light_color = Color(1, 0.88235295, 0.65882355, 1)
-light_energy = 5.0
-spot_range = 7.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2105619517]
 environment = SubResource("Environment_ltsb8")
@@ -503,3 +355,94 @@ material = SubResource("StandardMaterial3D_kfcar")
 [editable path="PanelDinding/Timur/Panel4"]
 [editable path="PanelDinding/Timur/Panel5"]
 [editable path="PanelDinding/Timur/PanelAtas"]
+[node name="Utara1" parent="." unique_id=838602933 instance=ExtResource("10_slot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -3.8)
+IdBenar = "rahang_atas"
+
+[node name="Fosil_RahangAtas" parent="Utara1/Titik" parent_id_path=PackedInt32Array(838602933, 1041315185) index="0" unique_id=205259609 instance=ExtResource("f_rahang_atas")]
+
+[node name="Utara2" parent="." unique_id=370026278 instance=ExtResource("10_slot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.8)
+IdBenar = "skullcap"
+
+[node name="Fosil_Skullcap" parent="Utara2/Titik" parent_id_path=PackedInt32Array(370026278, 1041315185) index="0" unique_id=719158138 instance=ExtResource("f_skullcap")]
+
+[node name="Utara3" parent="." unique_id=538659850 instance=ExtResource("10_slot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -3.8)
+IdBenar = "rahang_bawah"
+
+[node name="Fosil_RahangBawah" parent="Utara3/Titik" parent_id_path=PackedInt32Array(538659850, 1041315185) index="0" unique_id=1703301209 instance=ExtResource("f_rahang_bawah")]
+
+[node name="Barat1" parent="." unique_id=760843144 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, 3)
+IdBenar = "geraham"
+
+[node name="Fosil_Geraham" parent="Barat1/Titik" parent_id_path=PackedInt32Array(760843144, 1041315185) index="0" unique_id=274249209 instance=ExtResource("f_geraham")]
+
+[node name="Barat2" parent="." unique_id=386485136 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, 0.6)
+IdBenar = "femur"
+
+[node name="Fosil_Femur" parent="Barat2/Titik" parent_id_path=PackedInt32Array(386485136, 1041315185) index="0" unique_id=2073043117 instance=ExtResource("f_femur")]
+
+[node name="Barat3" parent="." unique_id=1475825163 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, -1.8)
+IdBenar = "metacarpal"
+
+[node name="Fosil_Metacarpal" parent="Barat3/Titik" parent_id_path=PackedInt32Array(1475825163, 1041315185) index="0" unique_id=1709873281 instance=ExtResource("f_metacarpal")]
+
+[node name="Timur1" parent="." unique_id=436488593 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, -1.8)
+IdBenar = "stegodon"
+
+[node name="Fosil_Stegodon" parent="Timur1/Titik" parent_id_path=PackedInt32Array(436488593, 1041315185) index="0" unique_id=1300916269 instance=ExtResource("f_stegodon")]
+
+[node name="Timur2" parent="." unique_id=1848813495 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 0.6)
+IdBenar = "tridacna"
+
+[node name="Fosil_Tridacna" parent="Timur2/Titik" parent_id_path=PackedInt32Array(1848813495, 1041315185) index="0" unique_id=1391194058 instance=ExtResource("f_tridacna")]
+
+[node name="Timur3" parent="." unique_id=1113871659 instance=ExtResource("10_slot")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 3)
+IdBenar = "zaria"
+
+[node name="Fosil_Zaria" parent="Timur3/Titik" parent_id_path=PackedInt32Array(1113871659, 1041315185) index="0" unique_id=159882321 instance=ExtResource("f_zaria")]
+
+[node name="Pembatas" parent="." unique_id=1540983467 instance=ExtResource("11_pagar")]
+
+[node name="MejaPembatas" parent="." unique_id=1346267115 instance=ExtResource("12_meja")]
+
+[node name="Papan_RahangAtas" parent="." unique_id=579228959 instance=ExtResource("p_rahang_atas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -3.8)
+
+[node name="Papan_RahangBawah" parent="." unique_id=1038302567 instance=ExtResource("p_rahang_bawah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -3.8)
+
+[node name="Papan_Geraham" parent="." unique_id=1887486993 instance=ExtResource("p_gigi_geraham")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, 3)
+
+[node name="Papan_Femur" parent="." unique_id=421633358 instance=ExtResource("p_femur")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, 0.6)
+
+[node name="Papan_Metacarpal" parent="." unique_id=497094561 instance=ExtResource("p_metacarpal")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, -1.8)
+
+[node name="Papan_Stegodon" parent="." unique_id=493448081 instance=ExtResource("p_rahang_stegodon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, -1.8)
+
+[node name="Papan_Tridacna" parent="." unique_id=561152934 instance=ExtResource("p_tridacna")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 0.6)
+
+[node name="Papan_Zaria" parent="." unique_id=1965104317 instance=ExtResource("p_zaria")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 3)
+
+[editable path="Utara1"]
+[editable path="Utara2"]
+[editable path="Utara3"]
+[editable path="Barat1"]
+[editable path="Barat2"]
+[editable path="Barat3"]
+[editable path="Timur1"]
+[editable path="Timur2"]
+[editable path="Timur3"]

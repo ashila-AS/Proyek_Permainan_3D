@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cr5ep0acsyv47"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1_br2fj"]
+[ext_resource type="PackedScene" uid="uid://bluea0cclk7o8" path="res://assets/Ashila/glb/mata_tombak_bergerigi.glb" id="2_br2fj"]
+
+[node name="Lukisan_TombakBergerigi" type="Node3D" unique_id=1098395517]
+script = ExtResource("1_br2fj")
+Id = "mata_tombak_bergerigi"
+
+[node name="mata_tombak_bergerigi" parent="." unique_id=591487141 instance=ExtResource("2_br2fj")]
