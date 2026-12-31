@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c57g2kx3gc755"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://dga4qdwbdfnmy" path="res://assets/Ashila/glb/metacarpal.glb" id="2"]
+
+[node name="Fosil_Metacarpal" type="Node3D" unique_id=1677333647]
+script = ExtResource("1")
+Id = "metacarpal"
+
+[node name="metacarpal" parent="." unique_id=2102822440 instance=ExtResource("2")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)

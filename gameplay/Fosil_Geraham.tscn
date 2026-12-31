@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://vei701wlbal6"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://djli5awl1d8ac" path="res://assets/Ashila/glb/geraham_homo_erectus.glb" id="2"]
+
+[node name="Fosil_Geraham" type="Node3D" unique_id=537131223]
+script = ExtResource("1")
+Id = "geraham"
+
+[node name="geraham_homo_erectus" parent="." unique_id=731854330 instance=ExtResource("2")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 0, 0, 0.118)

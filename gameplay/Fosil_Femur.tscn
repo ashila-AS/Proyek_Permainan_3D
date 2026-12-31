@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://wr8o20euo4pd"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://x1koeeyjjgjw" path="res://assets/Ashila/glb/femur_homo_erectus.glb" id="2"]
+
+[node name="Fosil_Femur" type="Node3D" unique_id=862674719]
+script = ExtResource("1")
+Id = "femur"
+
+[node name="femur_homo_erectus" parent="." unique_id=1194534069 instance=ExtResource("2")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0, 0)

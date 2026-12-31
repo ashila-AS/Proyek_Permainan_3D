@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b1su03ssn55c6"]
+
+[ext_resource type="Script" uid="uid://c230lold4f37q" path="res://gameplay/scripts/SlotLukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://bm0kl8j6c6ldm" path="res://assets/Ashila/glb/pedestral.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://dqsc8cg3ds7i7" path="res://assets/Ashila/glb/kotak_pajangan.glb" id="3"]
+[ext_resource type="Script" path="res://gameplay/scripts/PasArtefak.cs" id="4"]
+
+[sub_resource type="BoxShape3D" id="area"]
+size = Vector3(1.5, 2, 2)
+
+[sub_resource type="BoxShape3D" id="badan"]
+size = Vector3(0.58, 1.75, 0.58)
+
+[node name="SlotFosil" type="Area3D" unique_id=1423358507]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1609248756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+shape = SubResource("area")
+
+[node name="Pedestal" type="StaticBody3D" parent="." unique_id=908972580]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pedestal" unique_id=238373407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("badan")
+
+[node name="pedestral" parent="Pedestal" unique_id=869801660 instance=ExtResource("2")]
+
+[node name="kotak_pajangan" parent="Pedestal" unique_id=1772446930 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Titik" type="Marker3D" parent="." unique_id=1041315185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
+script = ExtResource("4")

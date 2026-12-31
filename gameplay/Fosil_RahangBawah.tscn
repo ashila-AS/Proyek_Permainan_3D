@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ujx6q18445hl"]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://cpdiipnc5hhkr" path="res://assets/Ashila/glb/rahang_homo_erectus.glb" id="2"]
+
+[node name="Fosil_RahangBawah" type="Node3D" unique_id=1092471939]
+script = ExtResource("1")
+Id = "rahang_bawah"
+
+[node name="rahang_homo_erectus" parent="." unique_id=37680726 instance=ExtResource("2")]
+transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 0, 0, -0.006)
