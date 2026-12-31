@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://dnxfx7hsn5g5f"]
 
 [ext_resource type="Script" uid="uid://bv7oxtkyvmlnh" path="res://world/scripts/Player.cs" id="1_vq72a"]
+[ext_resource type="Script" uid="uid://khp0g3jyr0ti" path="res://gameplay/scripts/Interaksi.cs" id="2_vgohi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 radius = 0.4
 height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b7cxm"]
+radius = 1.2
 
 [node name="Player" type="CharacterBody3D" unique_id=510715531]
 script = ExtResource("1_vq72a")
@@ -50,3 +54,12 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "+"
+
+[node name="Interaksi" type="Area3D" parent="." unique_id=706325187]
+script = ExtResource("2_vgohi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaksi" unique_id=1450138887]
+shape = SubResource("SphereShape3D_b7cxm")
+
+[node name="TitikBawa" type="Marker3D" parent="Interaksi" unique_id=2220150]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 1, -0.7)
