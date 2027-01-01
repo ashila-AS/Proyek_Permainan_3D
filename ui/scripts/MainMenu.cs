@@ -9,6 +9,9 @@ public partial class MainMenu : Node
 		var musik = GetNode<Musik>("/root/Musik");
 		var transisi = GetNode<Transisi>("/root/Transisi");
 		musik.Mainkan(musik.LaguMenu);
+		
+		GetNode<Button>(Isi + "StartButton").Pressed += () =>
+			transisi.PindahKe("res://gameplay/Main.tscn");
 
 		GetNode<Button>(Isi + "GuideButton").Pressed += () =>
 			transisi.PindahKe("res://ui/scene/Guide.tscn");
