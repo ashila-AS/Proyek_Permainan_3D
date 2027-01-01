@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/Ashila/glb/vas_gerabah.glb" id="2"]
+
+[node name="Artefak_Vas_Gerabah" type="Node3D"]
+script = ExtResource("1")
+Id = "vas_gerabah"
+
+[node name="vas_gerabah" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.7222, 0, 0, 0, 0.7222, 0, 0, 0, 0.7222, 0, 0, 0)
