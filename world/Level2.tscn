@@ -1,15 +1,18 @@
 [gd_scene format=3 uid="uid://cc0s8mrqlgggj"]
 
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="1_bof57"]
+[ext_resource type="Material" uid="uid://cjw2qric1qtld" path="res://world/materials/bahan_lantai.tres" id="1_s2f08"]
 [ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="2_vx37q"]
 [ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="7_3fqu4"]
 [ext_resource type="PackedScene" uid="uid://tcyqufx2jth3" path="res://assets/external/wall_cream_2m.glb" id="8_cwnmt"]
 [ext_resource type="Texture2D" uid="uid://dme2ireof2t4a" path="res://assets/external/wall_creamblue_2m_T_wall_cream_2m.png" id="9_no2ai"]
 [ext_resource type="PackedScene" uid="uid://di4gpq4rhax68" path="res://assets/Rainissa/glb/wall_cream_atas_2m.glb" id="10_3tjfv"]
-[ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="11_n325j"]
 [ext_resource type="PackedScene" uid="uid://b1su03ssn55c6" path="res://gameplay/SlotFosil.tscn" id="10_slot"]
+[ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="11_n325j"]
 [ext_resource type="PackedScene" path="res://gameplay/PembatasLevel2.tscn" id="11_pagar"]
 [ext_resource type="PackedScene" uid="uid://5hudjee77fh2" path="res://gameplay/MejaPembatas.tscn" id="12_meja"]
+[ext_resource type="Script" uid="uid://04g8jr714tuq" path="res://world/scripts/PenjagaPatroli.cs" id="29_is5ax"]
+[ext_resource type="PackedScene" uid="uid://6abu5shk4s0p" path="res://assets/Rainissa/glb/rangka_penjaga.glb" id="30_j1nwd"]
 [ext_resource type="PackedScene" uid="uid://wr8o20euo4pd" path="res://gameplay/Fosil_Femur.tscn" id="f_femur"]
 [ext_resource type="PackedScene" uid="uid://vei701wlbal6" path="res://gameplay/Fosil_Geraham.tscn" id="f_geraham"]
 [ext_resource type="PackedScene" uid="uid://c57g2kx3gc755" path="res://gameplay/Fosil_Metacarpal.tscn" id="f_metacarpal"]
@@ -27,10 +30,6 @@
 [ext_resource type="PackedScene" uid="uid://bgq7rqem4sjwl" path="res://assets/Hasya/glb/papan_info_rahang_stegodon.glb" id="p_rahang_stegodon"]
 [ext_resource type="PackedScene" uid="uid://b40wmcj6pmuhs" path="res://assets/Hasya/glb/papan_info_tridacna.glb" id="p_tridacna"]
 [ext_resource type="PackedScene" uid="uid://cu3x6m6xtk35s" path="res://assets/Hasya/glb/papan_info_zaria.glb" id="p_zaria"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ap0w"]
-albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
-roughness = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cwnmt"]
 size = Vector3(1.8, 2.8, 0.3)
@@ -74,13 +73,15 @@ albedo_texture = ExtResource("9_no2ai")
 albedo_color = Color(0.6117647, 0.54901963, 0.41960785, 1)
 roughness = 0.85
 
+[sub_resource type="Curve3D" id="Curve3D_8tojm"]
+
 [node name="Level2" type="Node3D" unique_id=556098442]
 
 [node name="Lantai" type="CSGBox3D" parent="." unique_id=928460428 groups=["lantai_marmer"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
 size = Vector3(12, 0.2, 10)
-material = SubResource("StandardMaterial3D_0ap0w")
+material = ExtResource("1_s2f08")
 
 [node name="Dinding" type="CSGCombiner3D" parent="." unique_id=1258332980]
 use_collision = true
@@ -120,7 +121,7 @@ sides = 32
 material = ExtResource("1_bof57")
 
 [node name="TitikMuncul" type="Marker3D" parent="." unique_id=1293867703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
 
 [node name="TitikMeja" type="Marker3D" parent="." unique_id=752089930]
 
@@ -331,30 +332,6 @@ transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0
 size = Vector3(0.65, 0.5, 0.12)
 material = SubResource("StandardMaterial3D_kfcar")
 
-[editable path="PanelDinding/Utara/Panel1"]
-[editable path="PanelDinding/Utara/Panel2"]
-[editable path="PanelDinding/Utara/Panel3"]
-[editable path="PanelDinding/Utara/Panel4"]
-[editable path="PanelDinding/Utara/Panel5"]
-[editable path="PanelDinding/Utara/Panel6"]
-[editable path="PanelDinding/Selatan/PanelAtas"]
-[editable path="PanelDinding/Selatan/Panel1"]
-[editable path="PanelDinding/Selatan/Panel2"]
-[editable path="PanelDinding/Selatan/Panel3"]
-[editable path="PanelDinding/Selatan/Panel4"]
-[editable path="PanelDinding/Selatan/Panel5"]
-[editable path="PanelDinding/Selatan/Panel6"]
-[editable path="PanelDinding/Barat/Panel1"]
-[editable path="PanelDinding/Barat/Panel2"]
-[editable path="PanelDinding/Barat/Panel3"]
-[editable path="PanelDinding/Barat/Panel4"]
-[editable path="PanelDinding/Barat/Panel5"]
-[editable path="PanelDinding/Timur/Panel1"]
-[editable path="PanelDinding/Timur/Panel2"]
-[editable path="PanelDinding/Timur/Panel3"]
-[editable path="PanelDinding/Timur/Panel4"]
-[editable path="PanelDinding/Timur/Panel5"]
-[editable path="PanelDinding/Timur/PanelAtas"]
 [node name="Utara1" parent="." unique_id=838602933 instance=ExtResource("10_slot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -3.8)
 IdBenar = "rahang_atas"
@@ -437,6 +414,41 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 0.6)
 [node name="Papan_Zaria" parent="." unique_id=1965104317 instance=ExtResource("p_zaria")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.8, 0, 3)
 
+[node name="JalurPenjaga" type="Path3D" parent="." unique_id=2069225471]
+curve = SubResource("Curve3D_8tojm")
+script = ExtResource("29_is5ax")
+Akhir = Vector3(0, 0, 2)
+
+[node name="Pengikut" type="PathFollow3D" parent="JalurPenjaga" unique_id=899791514]
+loop = false
+
+[node name="Model" parent="JalurPenjaga/Pengikut" unique_id=1147651290 instance=ExtResource("30_j1nwd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[editable path="PanelDinding/Utara/Panel1"]
+[editable path="PanelDinding/Utara/Panel2"]
+[editable path="PanelDinding/Utara/Panel3"]
+[editable path="PanelDinding/Utara/Panel4"]
+[editable path="PanelDinding/Utara/Panel5"]
+[editable path="PanelDinding/Utara/Panel6"]
+[editable path="PanelDinding/Selatan/PanelAtas"]
+[editable path="PanelDinding/Selatan/Panel1"]
+[editable path="PanelDinding/Selatan/Panel2"]
+[editable path="PanelDinding/Selatan/Panel3"]
+[editable path="PanelDinding/Selatan/Panel4"]
+[editable path="PanelDinding/Selatan/Panel5"]
+[editable path="PanelDinding/Selatan/Panel6"]
+[editable path="PanelDinding/Barat/Panel1"]
+[editable path="PanelDinding/Barat/Panel2"]
+[editable path="PanelDinding/Barat/Panel3"]
+[editable path="PanelDinding/Barat/Panel4"]
+[editable path="PanelDinding/Barat/Panel5"]
+[editable path="PanelDinding/Timur/Panel1"]
+[editable path="PanelDinding/Timur/Panel2"]
+[editable path="PanelDinding/Timur/Panel3"]
+[editable path="PanelDinding/Timur/Panel4"]
+[editable path="PanelDinding/Timur/Panel5"]
+[editable path="PanelDinding/Timur/PanelAtas"]
 [editable path="Utara1"]
 [editable path="Utara2"]
 [editable path="Utara3"]

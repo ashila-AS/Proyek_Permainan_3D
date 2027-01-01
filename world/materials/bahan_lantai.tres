@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cjw2qric1qtld"]
+
+[ext_resource type="Texture2D" uid="uid://cfihoviwg2w4x" path="res://world/materials/oak_veneer_05_diff_4k.jpg" id="1_0uikx"]
+
+[resource]
+albedo_color = Color(0.78431374, 0.72156864, 0.65882355, 1)
+albedo_texture = ExtResource("1_0uikx")
+roughness = 0.4
+normal_enabled = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true

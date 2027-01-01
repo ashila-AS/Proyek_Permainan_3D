@@ -8,6 +8,11 @@ public partial class Player : CharacterBody3D
 	[Export] public float SensitivitasTetikus = 0.002f;
 	[Export] public bool BolehLompat = false;         // centang kalau mau bisa lompat
 	[Export] public float KekuatanLompat = 4.5f;
+	
+	// Sinyal langkah kaki: dikirim tiap pemain melangkah, berisi jenis lantainya
+	[Signal] public delegate void LangkahKakiEventHandler(string permukaan);
+	// Berapa meter berjalan sampai dihitung satu langkah
+	[Export] public float JarakPerLangkah = 2.0f;
 
 	// ===== Variabel penyimpan =====
 	private Node3D _kepala;          // node "Head", tempat kamera
@@ -16,19 +21,30 @@ public partial class Player : CharacterBody3D
 	private RayCast3D _sinar;        // sinar bidik dari kamera
 	private Label _labelPetunjuk;    // teks "Tekan E ..." di layar
 	private Node _sasaran;           // objek interaktif yang sedang dibidik
-
+	private RayCast3D _sinarLantai;
+	private float _jarakTempuh = 0f;
+	
 	// Dijalankan sekali saat game mulai
 	public override void _Ready()
 	{
 		_kepala = GetNode<Node3D>("Head");
 		_sinar = GetNode<RayCast3D>("Head/Camera3D/RayCast3D");
 		_labelPetunjuk = GetNode<Label>("CanvasLayer/Petunjuk");
+		_sinarLantai = GetNode<RayCast3D>("SinarLantai");
 		Input.MouseMode = Input.MouseModeEnum.Captured; // sembunyikan kursor
 	}
 
 	// Dijalankan setiap ada gerakan tetikus atau tombol ditekan
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		// Kalau tetikus sedang bebas (setelah Esc), klik layar menangkapnya lagi
+		// supaya pemain bisa menoleh kembali
+		if (@event is InputEventMouseButton klik && klik.Pressed
+			&& Input.MouseMode != Input.MouseModeEnum.Captured)
+		{
+			Input.MouseMode = Input.MouseModeEnum.Captured;
+			return;
+		}
 		// Kalau tetikus bergerak, putar pandangan
 		if (@event is InputEventMouseMotion gerakan
 			&& Input.MouseMode == Input.MouseModeEnum.Captured)
@@ -96,6 +112,54 @@ public partial class Player : CharacterBody3D
 		// 6. Terapkan gerakan (juga menjaga pemain tidak menembus dinding)
 		Velocity = v;
 		MoveAndSlide();
+		CekLangkahKaki((float)delta);
+	}
+	
+	// Menghitung jarak yang ditempuh, lalu mengirim sinyal tiap beberapa meter
+	private void CekLangkahKaki(float delta)
+	{
+		// Kalau tidak menapak lantai, jangan hitung
+		if (!IsOnFloor())
+		{
+			_jarakTempuh = 0f;
+			return;
+		}
+
+		// Kecepatan mendatar saja (naik-turun tidak dihitung)
+		float kecepatanMendatar = new Vector2(Velocity.X, Velocity.Z).Length();
+
+		// Kalau diam, langkah di-reset
+		if (kecepatanMendatar < 0.1f)
+		{
+			_jarakTempuh = 0f;
+			return;
+		}
+
+		_jarakTempuh += kecepatanMendatar * delta;
+
+		if (_jarakTempuh >= JarakPerLangkah)
+		{
+			_jarakTempuh = 0f;
+			string permukaan = CariPermukaan();
+			GD.Print("Langkah: " + permukaan);   // untuk uji, boleh dihapus nanti
+			EmitSignal(SignalName.LangkahKaki, permukaan);
+		}
+	}
+
+	// Membaca nama grup lantai yang diinjak
+	private string CariPermukaan()
+	{
+		if (_sinarLantai.IsColliding())
+		{
+			Node benda = _sinarLantai.GetCollider() as Node;
+			while (benda != null)
+			{
+				if (benda.IsInGroup("lantai_karpet")) return "lantai_karpet";
+				if (benda.IsInGroup("lantai_marmer")) return "lantai_marmer";
+				benda = benda.GetParent();   // cek induknya juga
+			}
+		}
+		return "lantai_marmer";   // cadangan kalau lantai belum diberi grup
 	}
 
 	// Cek apa yang sedang dibidik, lalu tampilkan teks petunjuknya
