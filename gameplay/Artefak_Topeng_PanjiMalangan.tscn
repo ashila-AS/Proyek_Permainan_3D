@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/Ashila/glb/topeng.glb" id="2"]
+
+[node name="Artefak_Topeng_PanjiMalangan" type="Node3D"]
+script = ExtResource("1")
+Id = "topeng_panjimalangan"
+
+[node name="topeng" parent="." instance=ExtResource("2")]
+transform = Transform3D(1.4327, 0, 0, 0, 1.4327, 0, 0, 0, 1.4327, 0, 0, 0)
