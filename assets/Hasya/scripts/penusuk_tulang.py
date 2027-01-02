@@ -309,3 +309,4 @@ for edge in bm.edges:
     edge.smooth = edge.calc_face_angle(0) < math.radians(40)
 bm.to_mesh(bingkai.data)
 bm.free()
+

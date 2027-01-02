@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://s0t32fkh4woq" path="res://assets/Hasya/glb/palu_batu.glb" id="2_vlii8"]
 
 [node name="Lukisan_PaluBatu" type="Node3D" unique_id=1098395517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
 script = ExtResource("1_vlii8")
 Id = "palu_batu"
 
