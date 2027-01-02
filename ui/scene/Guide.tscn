@@ -2,15 +2,17 @@
 
 [ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_5ndv1"]
 [ext_resource type="Script" uid="uid://ca0np14cxuoyk" path="res://ui/scripts/BackButton.cs" id="2_o0vq3"]
+[ext_resource type="Texture2D" uid="uid://bkuint0urm4no" path="res://ui/icon/Background.png" id="2_sja13"]
+[ext_resource type="Script" uid="uid://cjlx3t40o3e6h" path="res://ui/scripts/MunculHalus.cs" id="3_5ob0o"]
 [ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="3_sja13"]
 [ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="4_5ob0o"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vqk8"]
-bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
 content_margin_left = 18.0
 content_margin_top = 10.0
 content_margin_right = 18.0
 content_margin_bottom = 10.0
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -44,6 +46,20 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03529412, 0.07450981, 0.11372549, 1)
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1413579977]
+modulate = Color(1, 1, 1, 0.37254903)
+self_modulate = Color(1, 1, 1, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sja13")
+expand_mode = 1
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1202371397]
 layout_mode = 1
 anchors_preset = 15
@@ -51,6 +67,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("3_5ob0o")
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=883748506]
 custom_minimum_size = Vector2(720, 0)

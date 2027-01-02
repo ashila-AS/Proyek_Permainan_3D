@@ -1,241 +1,312 @@
-import bpy
-import bmesh
 import math
-import random
-from mathutils import Vector, Matrix, noise
+import os
 
-if bpy.context.object and bpy.context.object.mode != "OBJECT":
-    bpy.ops.object.mode_set(mode="OBJECT")
-bpy.ops.object.select_all(action="SELECT")
-bpy.ops.object.delete(use_global=False)
+import bmesh
+import bpy
+import numpy as np
 
-def _remove_collection_tree(collection):
-    for child in list(collection.children):
-        collection.children.unlink(child)
-        _remove_collection_tree(child)
-    if collection.users == 0:
-        bpy.data.collections.remove(collection)
-
-for _child in list(bpy.context.scene.collection.children):
-    bpy.context.scene.collection.children.unlink(_child)
-    _remove_collection_tree(_child)
-for _material in list(bpy.data.materials):
-    if _material.users == 0:
-        bpy.data.materials.remove(_material)
-for _blocks in (bpy.data.meshes, bpy.data.curves, bpy.data.cameras, bpy.data.lights):
-    for _block in list(_blocks):
-        if _block.users == 0:
-            _blocks.remove(_block)
-bpy.context.scene.unit_settings.system = "METRIC"
-bpy.context.scene.unit_settings.scale_length = 1.0
-
-random.seed(7)
-
-# Ukuran luar bingkai (meter)
-LEBAR, TINGGI, TEBAL_BINGKAI = 1.60, 1.25, 0.20
-SKALA = LEBAR / 5.41
-
-def mat(name, color, metallic=0.0, roughness=0.45, grain=0.0, scale=10.0,
-        kontras=.45, serat=(1, 1, 1), bintik=None):
-    """Tekstur prosedural: serat = arah tarikan pola, bintik = warna bintik."""
-    m = bpy.data.materials.new(name); m.diffuse_color = (*color, 1)
-    m.use_nodes = True
-    nt = m.node_tree; p = nt.nodes.get("Principled BSDF")
-    p.inputs["Base Color"].default_value = (*color, 1)
-    p.inputs["Metallic"].default_value = metallic; p.inputs["Roughness"].default_value = roughness
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    peta = nt.nodes.new("ShaderNodeMapping"); peta.inputs["Scale"].default_value = serat
-    tex = nt.nodes.new("ShaderNodeTexNoise")
-    tex.inputs["Scale"].default_value = scale; tex.inputs["Detail"].default_value = 10
-    tex.inputs["Roughness"].default_value = .65
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = .36; e[0].color = (*[c * (1 - kontras) for c in color], 1)
-    e[1].position = .66; e[1].color = (*[min(c * (1 + kontras), 1) for c in color], 1)
-    tengah = ramp.color_ramp.elements.new(.5); tengah.color = (*color, 1)
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = grain; bump.inputs["Distance"].default_value = .015
-    nt.links.new(coord.outputs["Object"], peta.inputs["Vector"])
-    nt.links.new(peta.outputs["Vector"], tex.inputs["Vector"])
-    nt.links.new(tex.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(tex.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], p.inputs["Normal"])
-    warna = ramp.outputs["Color"]
-    if bintik:
-        vor = nt.nodes.new("ShaderNodeTexVoronoi"); vor.inputs["Scale"].default_value = scale * 5
-        batas = nt.nodes.new("ShaderNodeMath"); batas.operation = "LESS_THAN"
-        batas.inputs[1].default_value = .28
-        campur = nt.nodes.new("ShaderNodeMix"); campur.data_type = "RGBA"
-        masuk = [s for s in campur.inputs if s.type == "RGBA"]
-        masuk[1].default_value = (*bintik, 1)
-        nt.links.new(coord.outputs["Object"], vor.inputs["Vector"])
-        nt.links.new(vor.outputs["Distance"], batas.inputs[0])
-        nt.links.new(batas.outputs[0], campur.inputs[0])
-        nt.links.new(warna, masuk[0])
-        warna = [s for s in campur.outputs if s.type == "RGBA"][0]
-    nt.links.new(warna, p.inputs["Base Color"])
-    return m
-white=mat("Putih bingkai",(.8,.8,.8),0,.4,.08,30,.03,(.3,3,3))
-paper=mat("Latar putih",(.9,.9,.9),0,.9,.12,90,.03)
-bone=mat("Tulang",(.66,.53,.33),0,.5,.35,12,.3,(.4,2.5,2.5),(.30,.21,.11))
-
-col=bpy.data.collections.new("Penusuk tulang"); bpy.context.scene.collection.children.link(col)
-def put(o,n,m,edge=0):
-    for c in list(o.users_collection): c.objects.unlink(o)
-    col.objects.link(o); o.name=n
-    if m:o.data.materials.append(m)
-    if edge:
-        b=o.modifiers.new("Tepi halus","BEVEL"); b.width=edge; b.segments=2
-        o.modifiers.new("Normal sudut","WEIGHTED_NORMAL")
-    return o
-def box(n,loc,dim,m,edge=.01):
-    bpy.ops.mesh.primitive_cube_add(size=1,location=loc); o=put(bpy.context.object,n,m,edge); o.dimensions=dim
-    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); return o
-
-def link(name, bm, material, smooth=False):
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    for f in me.polygons: f.use_smooth = smooth
-    return put(bpy.data.objects.new(name, me), name, material)
-
-def rock(name, points, material, jitter=0.02, cuts=2, smooth=False):
-    """Batu pecah: convex hull dari titik, dipecah lalu diacak."""
-    bm = bmesh.new()
-    verts = [bm.verts.new(p) for p in points]
-    bmesh.ops.convex_hull(bm, input=verts)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=cuts, use_grid_fill=True)
-    bm.normal_update()
-    for v in bm.verts:
-        n = noise.noise(v.co * 7.0)
-        v.co += v.normal * (n * jitter * 1.6 + random.uniform(-jitter, jitter) * 0.35)
-    return link(name, bm, material, smooth)
+# ============================================================
+# UKURAN (meter)
+# ============================================================
+LEBAR = 1.60          # lebar luar bingkai
+TINGGI = 1.25         # tinggi luar bingkai
+TEBAL_BINGKAI = 0.20  # lebar bidang bingkai
+RES_X = 1280          # resolusi lebar lukisan
 
 
-def loft(name, path, material, sides=20, squash=1.0, smooth=True):
-    """Tabung mengikuti path [(x, y, z, radius), ...]."""
-    bm = bmesh.new()
-    pts = [Vector(p[:3]) for p in path]
-    rings = []
-    for i, p in enumerate(pts):
-        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        side = t.cross(Vector((0, 0, 1))).normalized()
-        up = side.cross(t).normalized()
-        r = path[i][3]
-        ring = []
-        for k in range(sides):
-            a = 2 * math.pi * k / sides
-            ring.append(bm.verts.new(p + side * math.cos(a) * r + up * math.sin(a) * r * squash))
-        rings.append(ring)
-    for a, b in zip(rings, rings[1:]):
-        for k in range(sides):
-            j = (k + 1) % sides
-            bm.faces.new((a[k], a[j], b[j], b[k]))
-    bm.faces.new(rings[0])
-    bm.faces.new(rings[-1])
-    return link(name, bm, material, smooth)
+# ============================================================
+# BERSIHKAN SCENE
+# ============================================================
+if bpy.context.object and bpy.context.object.mode != 'OBJECT':
+    bpy.ops.object.mode_set(mode='OBJECT')
+for obj in list(bpy.data.objects):
+    bpy.data.objects.remove(obj, do_unlink=True)
+for kumpulan in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
+    for data in list(kumpulan):
+        if data.users == 0:
+            kumpulan.remove(data)
 
 
-def lashing(name, center, axis, radius, turns, width, material, thick=0.022):
-    """Lilitan tali melingkari gagang searah axis."""
-    c = Vector(center)
-    a = Vector(axis).normalized()
-    u = a.orthogonal().normalized()
-    v = a.cross(u)
-    n = int(turns * 24)
-    path = []
-    for i in range(n + 1):
-        t = i / n
-        ang = t * turns * 2 * math.pi
-        p = c + a * (t - 0.5) * width + (u * math.cos(ang) + v * math.sin(ang)) * radius
-        path.append((p.x, p.y, p.z, thick))
-    return loft(name, path, material, sides=8)
+# ============================================================
+# BAGIAN 1: MELUKIS PENUSUK TULANG
+# ============================================================
+GESER, PUTAR = (0.0, 0.017), 22
+BATANG = [(-0.66, 0.000, 0.075), (-0.62, 0.000, 0.115), (-0.54, 0.000, 0.105),
+          (-0.43, 0.000, 0.072), (-0.20, 0.012, 0.068), (0.08, 0.015, 0.058),
+          (0.34, 0.006, 0.042), (0.55, -0.008, 0.022), (0.70, -0.018, 0.003)]
 
 
-# Bingkai berdiri menghadap depan (-Y), sisi bawah di Z = 0
-TEGAK = Matrix.Rotation(math.radians(90), 4, "X") @ Matrix.Scale(SKALA, 4)
-def tegakkan(objs, atur=Matrix.Identity(4)):
-    for o in objs:
-        o.data.transform(TEGAK @ atur @ o.matrix_basis)
-        o.matrix_basis = Matrix.Identity(4)
+def siluet_benda(px, py):
+    sdf = sdf_tabung(px, py, BATANG)[0]
+    for y in (-0.062, 0.062):      # dua bonggol sendi
+        sdf = np.maximum(sdf, 0.087 - np.hypot(px + 0.62, py - y))
+    return sdf
 
-# ---------------------------------------------------------------- kanvas + bingkai
-W, H = 5.41, TINGGI / SKALA
-box("Kanvas",(0,.009,0),(LEBAR-.06,.018,TINGGI-.06),paper,.003)
 
-def frame():
-    profile = [
-        (0.000, 0.000), (0.000, 0.110), (0.025, 0.150), (0.080, 0.215),
-        (0.170, 0.270), (0.260, 0.285), (0.335, 0.260), (0.380, 0.215),
-        (0.395, 0.150), (0.420, 0.150), (0.440, 0.205), (0.475, 0.225),
-        (0.510, 0.200), (0.525, 0.145), (0.590, 0.135), (0.605, 0.175),
-        (0.630, 0.190), (0.655, 0.170), (0.670, 0.110), (0.670, 0.000),
-    ]
-    bm = bmesh.new()
-    rings = []
-    for d, z in profile:
-        d *= TEBAL_BINGKAI / SKALA / 0.67
-        x, y = W / 2 - d, H / 2 - d
-        rings.append([bm.verts.new(c) for c in ((-x, -y, z), (x, -y, z), (x, y, z), (-x, y, z))])
-    for a, b in zip(rings, rings[1:]):
-        for k in range(4):
-            j = (k + 1) % 4
-            bm.faces.new((a[k], a[j], b[j], b[k]))
-    return link("Bingkai", bm, white)
+def lukis_benda(h, w, hasil, px, py):
+    _, lin, pjg = sdf_tabung(px, py, BATANG)
+    sdf = siluet_benda(px, py)
+    cat = cat_tabung(sdf, lin, (214, 190, 148))
+    # warna tua di pangkal dan noda cokelat
+    cat = campur(cat, (150, 110, 70), np.clip((-0.35 - px) * 1.6 + noise(h, w, 40, 21) * 0.4, 0, 0.5))
+    cat = campur(cat, (128, 92, 58), np.clip(noise(h, w, 55, 22) * 0.9, 0, 0.45))
+    # serat tulang memanjang dan pori-pori
+    serat = np.sin(lin * 24 + noise(h, w, 45, 23) * 4)
+    cat += (serat * 7 + noise(h, w, 3, 24) * 8)[..., None]
+    cat = campur(cat, (100, 74, 48), np.clip((noise(h, w, 5, 25) - 0.5) * 3.5, 0, 0.65))
+    # lekukan di antara bonggol
+    alur = np.exp(-(py / 0.009) ** 2) * np.clip((-0.57 - px) / 0.04, 0, 1)
+    cat = campur(cat, (108, 80, 52), alur * 0.7)
+    # retakan halus
+    for garis in ([(-0.45, 0.01), (-0.30, 0.03), (-0.18, 0.015), (-0.05, 0.028)],
+                  [(0.10, -0.02), (0.22, -0.008), (0.36, -0.012)]):
+        cat = campur(cat, (90, 66, 42), np.clip(1 - jarak_ke_garis(px, py, garis, False) / 0.003, 0, 1) * 0.7)
+    cat += (np.exp(-((lin - 0.45) / 0.18) ** 2) * 22)[..., None]
+    cat *= (1 - np.clip(1 - sdf / 0.02, 0, 1) * 0.3)[..., None]
+    return tempel(hasil, cat, sdf)
 
-tegakkan([frame()])
-sudah = set(col.objects)
 
-# ---------------------------------------------------------------- 2. penusuk tulang
-awl = loft("Batang tulang", [
-    (-0.66, 0.000, 0.09, 0.075), (-0.62, 0.000, 0.09, 0.115), (-0.54, 0.000, 0.09, 0.105),
-    (-0.43, 0.000, 0.08, 0.072), (-0.20, 0.012, 0.075, 0.068), (0.08, 0.015, 0.068, 0.058),
-    (0.34, 0.006, 0.052, 0.042), (0.55, -0.008, 0.035, 0.022), (0.70, -0.018, 0.022, 0.003),
-], bone, squash=0.75)
-knobs = []
-for y in (-0.062, 0.062):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.087, location=(-0.62, y, 0.085))
-    k = put(bpy.context.object, "Bonggol sendi", bone)
-    k.scale.z = 0.75
-    bpy.ops.object.shade_smooth()
-    knobs.append(k)
+def noise(h, w, skala, seed):
+    """Value noise halus, hasil -1..1. skala = ukuran bintik (piksel)."""
+    acak = np.random.default_rng(seed)
+    gh, gw = int(h / skala) + 3, int(w / skala) + 3
+    grid = acak.random((gh, gw)) * 2 - 1
+    y = np.arange(h) / skala
+    x = np.arange(w) / skala
+    y0, x0 = y.astype(int), x.astype(int)
+    ty, tx = y - y0, x - x0
+    ty = (ty * ty * (3 - 2 * ty))[:, None]
+    tx = (tx * tx * (3 - 2 * tx))[None, :]
+    a = grid[np.ix_(y0, x0)]
+    b = grid[np.ix_(y0, x0 + 1)]
+    c = grid[np.ix_(y0 + 1, x0)]
+    d = grid[np.ix_(y0 + 1, x0 + 1)]
+    return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
 
-atur = Matrix.Translation((0, 0.04, 0)) @ Matrix.Rotation(math.radians(22), 4, "Z") @ Matrix.Scale(2.3, 4)
-bpy.context.view_layer.update()
-tegakkan([o for o in col.objects if o not in sudah], atur)
 
-def finalize_asset():
-    for obj in list(col.objects):
-        if obj.type == "MESH":
-            bpy.context.view_layer.objects.active = obj
-            obj.select_set(True)
-            for modifier in list(obj.modifiers):
-                bpy.ops.object.modifier_apply(modifier=modifier.name)
-            obj.select_set(False)
+def jarak_ke_garis(px, py, titik, tertutup):
+    """Jarak tiap piksel ke polyline / poligon."""
+    jarak = np.full(px.shape, 1e9)
+    n = len(titik)
+    for i in range(n if tertutup else n - 1):
+        ax, ay = titik[i]
+        bx, by = titik[(i + 1) % n]
+        dx, dy = bx - ax, by - ay
+        t = np.clip(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1)
+        jarak = np.minimum(jarak, np.hypot(px - ax - t * dx, py - ay - t * dy))
+    return jarak
 
-    depsgraph = bpy.context.evaluated_depsgraph_get()
-    corners = []
-    for obj in list(col.objects):
-        evaluated = obj.evaluated_get(depsgraph)
-        corners.extend(evaluated.matrix_world @ Vector(corner) for corner in evaluated.bound_box)
-    min_x = min(point.x for point in corners)
-    max_x = max(point.x for point in corners)
-    min_y = min(point.y for point in corners)
-    max_y = max(point.y for point in corners)
-    min_z = min(point.z for point in corners)
-    pivot = Vector(((min_x + max_x) * 0.5, (min_y + max_y) * 0.5, min_z))
-    for obj in list(col.objects):
-        obj.location -= pivot
-    bpy.context.view_layer.update()
 
-    root = bpy.data.objects.new(col.name + " | Root", None)
-    col.objects.link(root)
-    root.empty_display_type = "PLAIN_AXES"
-    root.empty_display_size = 0.15
-    for obj in list(col.objects):
-        if obj is root:
+def di_dalam(px, py, titik):
+    hasil = np.zeros(px.shape, dtype=bool)
+    n = len(titik)
+    for i in range(n):
+        ax, ay = titik[i]
+        bx, by = titik[(i + 1) % n]
+        if ay == by:
             continue
-        world_matrix = obj.matrix_world.copy()
-        obj.parent = root
-        obj.matrix_world = world_matrix
+        potong = ((ay > py) != (by > py)) & (px < (bx - ax) * (py - ay) / (by - ay) + ax)
+        hasil ^= potong
+    return hasil
 
-finalize_asset()
+
+def campur(dasar, warna, alpha):
+    return dasar + (np.array(warna) - dasar) * alpha[..., None]
+
+
+def sdf_poli(px, py, titik):
+    """Jarak bertanda ke poligon: positif di dalam, negatif di luar."""
+    j = jarak_ke_garis(px, py, titik, True)
+    return np.where(di_dalam(px, py, titik), j, -j)
+
+
+def sdf_tabung(px, py, jalur):
+    """Bentuk memanjang dari [(x, y, radius), ...].
+    Hasil: jarak bertanda, posisi melintang (-1..1), posisi memanjang."""
+    sdf = np.full(px.shape, -1e9)
+    lintang = np.zeros(px.shape)
+    panjang = np.zeros(px.shape)
+    awal = 0.0
+    for (ax, ay, ar), (bx, by, br) in zip(jalur, jalur[1:]):
+        dx, dy = bx - ax, by - ay
+        L = math.hypot(dx, dy)
+        t = np.clip(((px - ax) * dx + (py - ay) * dy) / (L * L), 0, 1)
+        r = ar + (br - ar) * t
+        d = r - np.hypot(px - ax - t * dx, py - ay - t * dy)
+        baru = d > sdf
+        sisi = (dx * (py - ay) - dy * (px - ax)) / L
+        sisi = sisi if dx >= 0 else -sisi
+        lintang = np.where(baru, np.clip(sisi / r, -1, 1), lintang)
+        panjang = np.where(baru, awal + t * L, panjang)
+        sdf = np.maximum(sdf, d)
+        awal += L
+    return sdf, lintang, panjang
+
+
+def tempel(dasar, warna, sdf):
+    """Menimpa lapisan cat baru di atas lukisan (tepi halus)."""
+    alpha = np.clip(sdf * PPU + 0.5, 0, 1)[..., None]
+    return dasar * (1 - alpha) + np.clip(warna, 0, 255) * alpha
+
+
+def cat_tabung(sdf, lintang, warna):
+    """Warna dasar dengan kesan bulat, cahaya dari atas."""
+    terang = 0.62 + 0.55 * np.sqrt(np.clip(1 - (lintang - 0.3) ** 2 * 0.75, 0, 1))
+    cat = np.array(warna, dtype=float) * terang[..., None]
+    return cat * (1 - np.clip(1 - sdf / 0.012, 0, 1) * 0.3)[..., None]
+
+
+def cat_kayu(h, w, sdf, lintang, panjang):
+    cat = cat_tabung(sdf, lintang, (138, 92, 55))
+    goyang = noise(h, w, 60, 31) * 2.5 + noise(h, w, 18, 32) * 0.8
+    serat = np.sin(lintang * 17 + panjang * 4 + goyang)
+    cat += (serat * 14 + np.clip(serat - 0.7, 0, 1) * -60)[..., None]
+    cat += (noise(h, w, 4, 33) * 9)[..., None]
+    return cat
+
+
+def tali(h, w, hasil, px, py, jalur):
+    """Satu untai tali: bayangan tipis, lalu pilinan."""
+    bayang = sdf_tabung(px + 0.008, py + 0.012, jalur)[0]
+    hasil = campur(hasil, (70, 50, 35), np.clip(bayang * PPU / 6 + 0.6, 0, 1) * 0.35)
+    sdf, lin, pjg = sdf_tabung(px, py, jalur)
+    cat = cat_tabung(sdf, lin, (184, 146, 92))
+    pilin = np.sin(pjg * 260 + lin * 2.5)
+    cat += (pilin * 20 + noise(h, w, 3, 41) * 12)[..., None]
+    return tempel(hasil, cat, sdf)
+
+
+def lukis(w, h):
+    """Menghasilkan array (h, w, 3) berisi lukisan, baris 0 = atas."""
+    global PPU
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    PPU = w / 1.81                      # piksel per satuan gambar
+    sx = (xx - w / 2) / PPU - GESER[0]
+    sy = (h / 2 - yy) / PPU - GESER[1]
+    c, s = math.cos(math.radians(PUTAR)), math.sin(math.radians(PUTAR))
+    px, py = c * sx + s * sy, -s * sx + c * sy
+    # Tepi sedikit bergelombang supaya terasa digambar tangan
+    px = px + noise(h, w, 30, 1) * 0.004 + noise(h, w, 9, 2) * 0.0015
+    py = py + noise(h, w, 30, 3) * 0.004 + noise(h, w, 9, 4) * 0.0015
+
+    # ---------- Latar abu-abu muda ----------
+    pudar = np.hypot((xx - w / 2) / w, (yy - h / 2) / h)
+    latar = np.zeros((h, w, 3)) + (233, 231, 228)
+    latar -= (pudar * 34)[..., None]
+    latar += (noise(h, w, 70, 9) * 3 + noise(h, w, 3, 10) * 2)[..., None]
+
+    # Bayangan lembut di belakang benda (jatuh ke kiri bawah)
+    bx, by = px + 0.028, py + 0.035
+    siluet = siluet_benda(bx, by)
+    latar = campur(latar, (120, 112, 104), np.clip((siluet + 0.045) / 0.08, 0, 1) * 0.45)
+
+    hasil = lukis_benda(h, w, latar, px, py)
+
+    # Serat kanvas supaya terasa seperti lukisan
+    serat = np.sin(xx * 2.1) * np.sin(yy * 2.1) * 2.5 + noise(h, w, 2, 19) * 2.0
+    hasil += serat[..., None]
+    return np.clip(hasil, 0, 255) / 255.0
+
+
+# ============================================================
+# BAGIAN 2: MATERIAL DAN OBJEK
+# ============================================================
+def buat_material(nama, warna=(1, 1, 1, 1), kasar=0.5, gambar=None):
+    mat = bpy.data.materials.new(nama)
+    mat.use_nodes = True
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    bsdf.inputs["Base Color"].default_value = warna
+    bsdf.inputs["Roughness"].default_value = kasar
+    if gambar:
+        tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
+        tex.image = gambar
+        tex.extension = 'EXTEND'
+        mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    mat.diffuse_color = warna
+    return mat
+
+
+def buat_objek(nama, verts, faces, mat):
+    mesh = bpy.data.meshes.new(nama)
+    mesh.from_pydata(verts, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(nama, mesh)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+# ---------- Kanvas lukisan (bidang datar, menghadap depan / -Y) ----------
+kanvas_l = LEBAR - 2 * TEBAL_BINGKAI + 0.03
+kanvas_t = TINGGI - 2 * TEBAL_BINGKAI + 0.03
+res_y = int(round(RES_X * kanvas_t / kanvas_l))
+
+piksel = lukis(RES_X, res_y)
+rgba = np.ones((res_y, RES_X, 4), dtype=np.float32)
+rgba[..., :3] = piksel[::-1]  # Blender menyimpan baris dari bawah
+img = bpy.data.images.new("Lukisan_PenusukTulang", RES_X, res_y, alpha=True)
+img.pixels.foreach_set(rgba.ravel())
+img.update()
+img.pack()
+
+mat_lukisan = buat_material("M_Lukisan", kasar=0.85, gambar=img)
+x, z = kanvas_l / 2, kanvas_t / 2
+kanvas = buat_objek(
+    "Kanvas_PenusukTulang",
+    [(-x, -0.022, -z), (x, -0.022, -z), (x, -0.022, z), (-x, -0.022, z)],
+    [(0, 1, 2, 3)],
+    mat_lukisan,
+)
+uv = kanvas.data.uv_layers.new(name="UVMap")
+for loop in kanvas.data.loops:
+    v = kanvas.data.vertices[loop.vertex_index].co
+    uv.data[loop.index].uv = ((v.x + x) / kanvas_l, (v.z + z) / kanvas_t)
+
+# ---------- Papan belakang ----------
+mat_papan = buat_material("M_Papan", (0.35, 0.33, 0.30, 1), 0.9)
+verts = [(i * x, j, k * z) for i in (-1, 1) for j in (-0.018, 0.0) for k in (-1, 1)]
+faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+buat_objek("Papan_Belakang", verts, faces, mat_papan)
+
+# ---------- Bingkai putih berprofil ----------
+# (jarak dari tepi luar, tinggi menonjol ke depan)
+PROFIL = [
+    (0.000, 0.000), (0.000, 0.048),
+    # lengkung besar bagian luar
+    (0.008, 0.066), (0.022, 0.082), (0.042, 0.093), (0.064, 0.096),
+    (0.086, 0.090), (0.102, 0.078), (0.112, 0.064),
+    # alur, lalu tonjolan tengah
+    (0.116, 0.052), (0.124, 0.052), (0.130, 0.068), (0.140, 0.074),
+    (0.150, 0.068), (0.156, 0.056),
+    # bidang dalam dan bibir kecil di dekat kanvas
+    (0.176, 0.050), (0.180, 0.058), (0.188, 0.060), (0.194, 0.052),
+    (TEBAL_BINGKAI, 0.042), (TEBAL_BINGKAI, 0.000),
+]
+verts, faces = [], []
+for d, t in PROFIL:
+    bx, bz = LEBAR / 2 - d, TINGGI / 2 - d
+    verts += [(-bx, -t, -bz), (bx, -t, -bz), (bx, -t, bz), (-bx, -t, bz)]
+n = len(PROFIL)
+for i in range(n):
+    a, b = i * 4, ((i + 1) % n) * 4
+    for k in range(4):
+        faces.append((a + k, a + (k + 1) % 4, b + (k + 1) % 4, b + k))
+
+mat_bingkai = buat_material("M_Bingkai", (0.80, 0.80, 0.79, 1), 0.4)
+bingkai = buat_objek("Bingkai", verts, faces, mat_bingkai)
+
+# Lengkungan halus, tetapi sudut sambungan tetap tegas
+bm = bmesh.new()
+bm.from_mesh(bingkai.data)
+for face in bm.faces:
+    face.smooth = True
+for edge in bm.edges:
+    edge.smooth = edge.calc_face_angle(0) < math.radians(40)
+bm.to_mesh(bingkai.data)
+bm.free()
+

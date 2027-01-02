@@ -2,6 +2,14 @@
 
 [ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_5t1pm"]
 [ext_resource type="Script" uid="uid://hn3t5aor3nn2" path="res://ui/scripts/HUD.cs" id="1_ed0cy"]
+[ext_resource type="Script" uid="uid://bob7db17kjooh" path="res://ui/scripts/Suara.cs" id="3_qt4ho"]
+[ext_resource type="AudioStream" uid="uid://brx3eg44llfcw" path="res://assets/audio/dull_thud_impact.wav" id="4_3irj8"]
+[ext_resource type="AudioStream" uid="uid://cqx5po43y12rd" path="res://assets/audio/soundza-correct-bell.wav" id="5_dxmpa"]
+[ext_resource type="AudioStream" uid="uid://byliw8m7e83k6" path="res://assets/audio/soundza-wrong-buzzer.wav" id="6_ihb0b"]
+[ext_resource type="AudioStream" uid="uid://1dcyu70k4lj2" path="res://assets/audio/soft_footsteps.wav" id="7_ihb0b"]
+[ext_resource type="AudioStream" uid="uid://c85h0xuwds0t7" path="res://assets/audio/soundza-game-show-countdown-timer.wav" id="8_bne8b"]
+[ext_resource type="AudioStream" uid="uid://bbm3s53y26057" path="res://assets/audio/achievement_sparkle.wav" id="8_kcgll"]
+[ext_resource type="AudioStream" uid="uid://cstiacdky0xt" path="res://assets/audio/soundza-noisy-wrong-buzzer.wav" id="10_xxpus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bb1gm"]
 content_margin_left = 18.0
@@ -83,25 +91,15 @@ layout_mode = 1
 anchors_preset = -1
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 260.0
-offset_bottom = 90.0
+offset_right = 320.0
+offset_bottom = 64.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bb1gm")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/KiriAtas" unique_id=831423887]
-layout_mode = 2
-alignment = 1
-
-[node name="Terpasang" type="Label" parent="Control/KiriAtas/VBoxContainer" unique_id=1465522945]
+[node name="Terpasang" type="Label" parent="Control/KiriAtas" unique_id=1465522945]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Terpasang"
 vertical_alignment = 1
-
-[node name="Salah" type="Label" parent="Control/KiriAtas/VBoxContainer" unique_id=1040111333]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96584743, 0, 0.04274796, 1)
-text = "Salah"
 
 [node name="TengahAtas" type="PanelContainer" parent="Control" unique_id=1145946987]
 unique_name_in_owner = true
@@ -115,7 +113,7 @@ offset_right = 150.0
 offset_bottom = 64.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dgjep")
 
-[node name="Hafalkan" type="Label" parent="Control/TengahAtas" unique_id=1458347771]
+[node name="Hafalan" type="Label" parent="Control/TengahAtas" unique_id=1458347771]
 unique_name_in_owner = true
 layout_mode = 2
 text = "																															Hafalkan																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						"
@@ -214,7 +212,7 @@ handle_input_locally = false
 size = Vector2i(72, 72)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=734335371]
+[node name="Kamera" type="Camera3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=734335371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.9)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1850649695]
@@ -223,7 +221,39 @@ transform = Transform3D(0.8660254, -0.3213938, 0.38302222, 0, 0.76604444, 0.6427
 [node name="Dudukan" type="Node3D" parent="Control/KiriBawah/HBoxContainer/SubViewportContainer/SubViewport" unique_id=581223132]
 unique_name_in_owner = true
 
+[node name="VSeparator" type="VSeparator" parent="Control/KiriBawah/HBoxContainer" unique_id=1513993988]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
 [node name="Dibawa" type="Label" parent="Control/KiriBawah/HBoxContainer" unique_id=1680586696]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Dibawa"
+
+[node name="Jeda" type="Label" parent="Control" unique_id=1811418228]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = 266.0
+offset_right = 143.0
+offset_bottom = 309.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "Tekan Esc untuk menjeda permainan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Suara" type="AudioStreamPlayer" parent="." unique_id=548557535]
+script = ExtResource("3_qt4ho")
+SuaraAmbil = ExtResource("4_3irj8")
+SuaraBenar = ExtResource("5_dxmpa")
+SuaraSalah = ExtResource("6_ihb0b")
+SuaraLangkah = ExtResource("7_ihb0b")
+SuaraDetak = ExtResource("8_bne8b")
+JingleMenang = ExtResource("8_kcgll")
+JingleKalah = ExtResource("10_xxpus")
