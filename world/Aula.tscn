@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="3_wwbt4"]
 [ext_resource type="PackedScene" uid="uid://dwba864mfyx5g" path="res://assets/Hasya/glb/lampu.glb" id="4_mmwi4"]
 [ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="4_opcos"]
+[ext_resource type="Material" uid="uid://cignwskdr7oag" path="res://world/materials/bahan_langit.tres" id="4_orv3j"]
 [ext_resource type="FontFile" uid="uid://djnqnqbyu4tjk" path="res://ui/fonts/YoungSerif-Regular.ttf" id="5_wwbt4"]
 [ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="6_opcos"]
 [ext_resource type="PackedScene" uid="uid://dd2hfvfttphy6" path="res://assets/Rainissa/glb/bangku.glb" id="7_tyxpv"]
@@ -94,22 +95,22 @@ use_collision = true
 
 [node name="DindingUtara" type="CSGBox3D" parent="Dinding" unique_id=1573750735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -3)
-size = Vector3(10, 4.5, 0.2)
+size = Vector3(10, 4.7, 0.2)
 material = ExtResource("3_wwbt4")
 
 [node name="DindingSelatan" type="CSGBox3D" parent="Dinding" unique_id=2012745638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 3)
-size = Vector3(10, 4.5, 0.2)
+size = Vector3(10, 4.7, 0.2)
 material = ExtResource("3_wwbt4")
 
 [node name="DindingBarat" type="CSGBox3D" parent="Dinding" unique_id=1071599471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.25, 0)
-size = Vector3(0.2, 4.5, 6.2)
+size = Vector3(0.2, 4.7, 6.2)
 material = ExtResource("3_wwbt4")
 
 [node name="DindingTimur" type="CSGBox3D" parent="Dinding" unique_id=303367051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.25, 0)
-size = Vector3(0.2, 4.5, 6.2)
+size = Vector3(0.2, 4.7, 6.2)
 material = ExtResource("3_wwbt4")
 
 [node name="LubangBarat" type="CSGBox3D" parent="Dinding" unique_id=1147802614]
@@ -157,7 +158,7 @@ material = ExtResource("3_wwbt4")
 [node name="LangitLangit" type="CSGBox3D" parent="Dinding" unique_id=9921431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 size = Vector3(10.2, 0.2, 6.2)
-material = ExtResource("3_wwbt4")
+material = ExtResource("4_orv3j")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=287326685]
 environment = SubResource("Environment_tyxpv")
@@ -269,7 +270,7 @@ transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70
 [node name="Bangku1" parent="Properti" unique_id=1607287692 instance=ExtResource("7_tyxpv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Properti/Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1778106710) index="0" unique_id=241257786]
+[node name="StaticBody3D" type="StaticBody3D" parent="Properti/Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1380625148) index="0" unique_id=241257786]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku1/bangku/StaticBody3D" unique_id=1924627117]
 shape = SubResource("ConcavePolygonShape3D_tyxpv")
@@ -277,7 +278,7 @@ shape = SubResource("ConcavePolygonShape3D_tyxpv")
 [node name="Bangku2" parent="Properti" unique_id=303930127 instance=ExtResource("7_tyxpv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Properti/Bangku2/bangku" parent_id_path=PackedInt32Array(303930127, 1778106710) index="0" unique_id=1155138883]
+[node name="StaticBody3D" type="StaticBody3D" parent="Properti/Bangku2/bangku" parent_id_path=PackedInt32Array(303930127, 1380625148) index="0" unique_id=1155138883]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Properti/Bangku2/bangku/StaticBody3D" unique_id=1309198493]
 shape = SubResource("ConcavePolygonShape3D_wsnp8")

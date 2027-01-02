@@ -1,5 +1,7 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://mmii2pfixd3"]
 
+[ext_resource type="Texture2D" uid="uid://po27aaxaajvx" path="res://world/materials/T_PlasterCream.png" id="1_usrd5"]
+
 [resource]
-albedo_color = Color(0.18039216, 0.22745098, 0.33333334, 1)
+albedo_texture = ExtResource("1_usrd5")
 roughness = 0.9

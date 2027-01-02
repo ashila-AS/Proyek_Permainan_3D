@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://cjw2qric1qtld" path="res://world/materials/bahan_lantai.tres" id="2_vomnn"]
 [ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="3_3fjlf"]
 [ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="4_8mjqt"]
+[ext_resource type="Material" uid="uid://cignwskdr7oag" path="res://world/materials/bahan_langit.tres" id="4_u4l5n"]
 [ext_resource type="PackedScene" uid="uid://8myakxnwu81o" path="res://assets/Rainissa/glb/meja_resepsionis.glb" id="5_3fjlf"]
 [ext_resource type="PackedScene" uid="uid://c82ii6vtn5m6k" path="res://assets/Rainissa/glb/rak_surat.glb" id="6_fjwoi"]
 [ext_resource type="PackedScene" uid="uid://dd2hfvfttphy6" path="res://assets/Rainissa/glb/bangku.glb" id="7_mr22a"]
@@ -86,22 +87,22 @@ use_collision = true
 
 [node name="DindingUtara" type="CSGBox3D" parent="Dinding" unique_id=233991004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -4)
-size = Vector3(8.2, 4.5, 0.2)
+size = Vector3(8.2, 4.7, 0.2)
 material = ExtResource("2_8mjqt")
 
 [node name="DindingSelatan" type="CSGBox3D" parent="Dinding" unique_id=1493015827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4)
-size = Vector3(8.2, 4.5, 0.2)
+size = Vector3(8.2, 4.7, 0.2)
 material = ExtResource("2_8mjqt")
 
 [node name="DindingBarat" type="CSGBox3D" parent="Dinding" unique_id=487774477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.25, 0)
-size = Vector3(0.2, 4.5, 8)
+size = Vector3(0.2, 4.7, 8)
 material = ExtResource("2_8mjqt")
 
 [node name="DindingTimur" type="CSGBox3D" parent="Dinding" unique_id=996071021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.25, 0)
-size = Vector3(0.2, 4.5, 8)
+size = Vector3(0.2, 4.7, 8)
 material = ExtResource("2_8mjqt")
 
 [node name="LubangSelatan" type="CSGBox3D" parent="Dinding" unique_id=1586320797]
@@ -135,7 +136,7 @@ material = ExtResource("2_8mjqt")
 [node name="LangitLangit" type="CSGBox3D" parent="Dinding" unique_id=1513309038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 size = Vector3(8.2, 0.2, 8.2)
-material = ExtResource("2_8mjqt")
+material = ExtResource("4_u4l5n")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2030352444]
 environment = SubResource("Environment_5iek5")
@@ -222,7 +223,7 @@ shape = SubResource("ConcavePolygonShape3D_1x1r0")
 [node name="Bangku1" parent="." unique_id=1607287692 instance=ExtResource("7_mr22a")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6, 0, 2.4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1778106710) index="0" unique_id=509039221]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1380625148) index="0" unique_id=509039221]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku1/bangku/StaticBody3D" unique_id=24520329]
 shape = SubResource("ConcavePolygonShape3D_epa7k")
@@ -230,7 +231,7 @@ shape = SubResource("ConcavePolygonShape3D_epa7k")
 [node name="Bangku2" parent="." unique_id=1384756962 instance=ExtResource("7_mr22a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -3.2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku2/bangku" parent_id_path=PackedInt32Array(1384756962, 1778106710) index="0" unique_id=833346523]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku2/bangku" parent_id_path=PackedInt32Array(1384756962, 1380625148) index="0" unique_id=833346523]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku2/bangku/StaticBody3D" unique_id=1225486423]
 shape = SubResource("ConcavePolygonShape3D_tdfnd")
@@ -238,7 +239,7 @@ shape = SubResource("ConcavePolygonShape3D_tdfnd")
 [node name="Bangku3" parent="." unique_id=2086466671 instance=ExtResource("7_mr22a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -3.2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku3/bangku" parent_id_path=PackedInt32Array(2086466671, 1778106710) index="0" unique_id=2130220618]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku3/bangku" parent_id_path=PackedInt32Array(2086466671, 1380625148) index="0" unique_id=2130220618]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku3/bangku/StaticBody3D" unique_id=1842745893]
 shape = SubResource("ConcavePolygonShape3D_vomnn")
