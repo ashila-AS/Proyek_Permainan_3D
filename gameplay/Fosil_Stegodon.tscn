@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://1s45ia10a68s"]
 
 [ext_resource type="Script" uid="uid://bamreoatr0ugw" path="res://gameplay/scripts/Lukisan.cs" id="1"]
-[ext_resource type="PackedScene" uid="uid://con63wtgcprt7" path="res://assets/Ashila/glb/fragmen_stegodon.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://bghk7ictw67kk" path="res://assets/Ashila/glb/fragmen_stegodon.glb" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf26r"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6lx7k"]
+vertex_color_use_as_albedo = true
 
 [node name="Fosil_Stegodon" type="Node3D" unique_id=1317647162]
 script = ExtResource("1")
@@ -9,3 +15,11 @@ Id = "stegodon"
 
 [node name="fragmen_stegodon" parent="." unique_id=2101712459 instance=ExtResource("2")]
 transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, -0.001, 0, -0.01)
+
+[node name="Gigi_Geraham" parent="fragmen_stegodon" index="0" unique_id=962763913]
+material_override = SubResource("StandardMaterial3D_jf26r")
+
+[node name="Tulang_Rahang" parent="fragmen_stegodon" index="1" unique_id=857781673]
+material_override = SubResource("StandardMaterial3D_6lx7k")
+
+[editable path="fragmen_stegodon"]
