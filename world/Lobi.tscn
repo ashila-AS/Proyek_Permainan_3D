@@ -11,6 +11,16 @@
 [ext_resource type="Texture2D" uid="uid://dme2ireof2t4a" path="res://assets/external/wall_creamblue_2m_T_wall_cream_2m.png" id="9_vomnn"]
 [ext_resource type="PackedScene" uid="uid://di4gpq4rhax68" path="res://assets/Rainissa/glb/wall_cream_atas_2m.glb" id="10_u4l5n"]
 [ext_resource type="PackedScene" uid="uid://b3j3ffms8rp5b" path="res://assets/Rainissa/glb/archway_museum.glb" id="11_udq05"]
+[ext_resource type="PackedScene" uid="uid://peltj686u18n" path="res://ui/scene/Jeda.tscn" id="12_vomnn"]
+[ext_resource type="Script" uid="uid://bob7db17kjooh" path="res://ui/scripts/Suara.cs" id="13_xrqgg"]
+[ext_resource type="AudioStream" uid="uid://brx3eg44llfcw" path="res://assets/audio/dull_thud_impact.wav" id="14_vv1nn"]
+[ext_resource type="AudioStream" uid="uid://cqx5po43y12rd" path="res://assets/audio/soundza-correct-bell.wav" id="15_3hsjq"]
+[ext_resource type="AudioStream" uid="uid://byliw8m7e83k6" path="res://assets/audio/soundza-wrong-buzzer.wav" id="16_un6s7"]
+[ext_resource type="AudioStream" uid="uid://1dcyu70k4lj2" path="res://assets/audio/soft_footsteps.wav" id="17_cmcbt"]
+[ext_resource type="AudioStream" uid="uid://c85h0xuwds0t7" path="res://assets/audio/soundza-game-show-countdown-timer.wav" id="18_nfk33"]
+[ext_resource type="AudioStream" uid="uid://bbm3s53y26057" path="res://assets/audio/achievement_sparkle.wav" id="19_nmirv"]
+[ext_resource type="AudioStream" uid="uid://cstiacdky0xt" path="res://assets/audio/soundza-noisy-wrong-buzzer.wav" id="20_13s85"]
+[ext_resource type="PackedScene" uid="uid://cvwxo8fienq3r" path="res://ui/scene/TutorialPopup.tscn" id="21_knsr6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tdfnd"]
 size = Vector3(1.8, 2.8, 0.3)
@@ -64,6 +74,8 @@ albedo_color = Color(0.6117647, 0.54901963, 0.41960785, 1)
 roughness = 0.85
 
 [node name="Lobi" type="Node3D" unique_id=485360473]
+
+[node name="TutorialPopup" parent="." unique_id=1872230785 instance=ExtResource("21_knsr6")]
 
 [node name="PintuMasuk" parent="." unique_id=1524084808 instance=ExtResource("1_vl2as")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
@@ -209,7 +221,7 @@ shape = SubResource("BoxShape3D_xrivr")
 [node name="MejaResepsionis" parent="." unique_id=1036396681 instance=ExtResource("5_3fjlf")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.5, 0, 1.4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MejaResepsionis/meja_resepsionis" parent_id_path=PackedInt32Array(1036396681, 1403970886) index="0" unique_id=1600031446]
+[node name="StaticBody3D" type="StaticBody3D" parent="MejaResepsionis/meja_resepsionis" parent_id_path=PackedInt32Array(1036396681, 1936869229) index="0" unique_id=1600031446]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MejaResepsionis/meja_resepsionis/StaticBody3D" unique_id=1907434993]
 shape = SubResource("ConcavePolygonShape3D_3fjlf")
@@ -217,7 +229,7 @@ shape = SubResource("ConcavePolygonShape3D_3fjlf")
 [node name="RakSurat" parent="." unique_id=797297089 instance=ExtResource("6_fjwoi")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, 0.4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RakSurat/rak_surat" parent_id_path=PackedInt32Array(797297089, 2126842493) index="0" unique_id=59716848]
+[node name="StaticBody3D" type="StaticBody3D" parent="RakSurat/rak_surat" parent_id_path=PackedInt32Array(797297089, 1980558843) index="0" unique_id=59716848]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RakSurat/rak_surat/StaticBody3D" unique_id=1697246927]
 shape = SubResource("ConcavePolygonShape3D_1x1r0")
@@ -225,7 +237,7 @@ shape = SubResource("ConcavePolygonShape3D_1x1r0")
 [node name="Bangku1" parent="." unique_id=1607287692 instance=ExtResource("7_mr22a")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6, 0, 2.4)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1778106710) index="0" unique_id=509039221]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku1/bangku" parent_id_path=PackedInt32Array(1607287692, 1952299536) index="0" unique_id=509039221]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku1/bangku/StaticBody3D" unique_id=24520329]
 shape = SubResource("ConcavePolygonShape3D_epa7k")
@@ -233,7 +245,7 @@ shape = SubResource("ConcavePolygonShape3D_epa7k")
 [node name="Bangku2" parent="." unique_id=1384756962 instance=ExtResource("7_mr22a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -3.2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku2/bangku" parent_id_path=PackedInt32Array(1384756962, 1778106710) index="0" unique_id=833346523]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku2/bangku" parent_id_path=PackedInt32Array(1384756962, 1952299536) index="0" unique_id=833346523]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku2/bangku/StaticBody3D" unique_id=1225486423]
 shape = SubResource("ConcavePolygonShape3D_tdfnd")
@@ -241,7 +253,7 @@ shape = SubResource("ConcavePolygonShape3D_tdfnd")
 [node name="Bangku3" parent="." unique_id=2086466671 instance=ExtResource("7_mr22a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -3.2)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bangku3/bangku" parent_id_path=PackedInt32Array(2086466671, 1778106710) index="0" unique_id=2130220618]
+[node name="StaticBody3D" type="StaticBody3D" parent="Bangku3/bangku" parent_id_path=PackedInt32Array(2086466671, 1952299536) index="0" unique_id=2130220618]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Bangku3/bangku/StaticBody3D" unique_id=1842745893]
 shape = SubResource("ConcavePolygonShape3D_vomnn")
@@ -254,31 +266,31 @@ transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
 [node name="Panel1" parent="PanelDinding/Utara" unique_id=1324360173 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel1" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel1" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_k6oan")
 
 [node name="Panel2" parent="PanelDinding/Utara" unique_id=1592141497 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel2" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel2" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="Panel3" parent="PanelDinding/Utara" unique_id=94275082 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-0.5, 0, -8.742278e-08, 0, 1, 0, 4.371139e-08, 0, -1, -1, 0, 3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel3" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel3" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="Panel4" parent="PanelDinding/Utara" unique_id=1730355942 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel4" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Utara/Panel4" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="PanelAtas" parent="PanelDinding/Utara" unique_id=668586686 instance=ExtResource("10_u4l5n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Utara/PanelAtas" index="0" unique_id=1968564090]
+[node name="wall_cream_2m" parent="PanelDinding/Utara/PanelAtas" index="0" unique_id=944005535]
 surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
 
 [node name="Selatan" type="Node3D" parent="PanelDinding" unique_id=143822866]
@@ -286,31 +298,31 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
 [node name="Panel1" parent="PanelDinding/Selatan" unique_id=1531355060 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 0, 3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel1" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel1" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_k6oan")
 
 [node name="Panel2" parent="PanelDinding/Selatan" unique_id=202490722 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-0.5, 0, -8.742278e-08, 0, 1, 0, 4.371139e-08, 0, -1, 2, 0, 3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel2" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel2" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="Panel3" parent="PanelDinding/Selatan" unique_id=748196508 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel3" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel3" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="Panel4" parent="PanelDinding/Selatan" unique_id=349013826 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, 3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel4" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/Panel4" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_rdbpw")
 
 [node name="PanelAtas" parent="PanelDinding/Selatan" unique_id=680289761 instance=ExtResource("10_u4l5n")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, 3.85)
 
-[node name="wall_cream_2m" parent="PanelDinding/Selatan/PanelAtas" index="0" unique_id=1968564090]
+[node name="wall_cream_2m" parent="PanelDinding/Selatan/PanelAtas" index="0" unique_id=944005535]
 surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
 
 [node name="Barat" type="Node3D" parent="PanelDinding" unique_id=1803907175]
@@ -318,25 +330,25 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ay4iq")
 [node name="Panel1" parent="PanelDinding/Barat" unique_id=1459193245 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 4)
 
-[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel1" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel1" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
 
 [node name="Panel2" parent="PanelDinding/Barat" unique_id=579119569 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 2)
 
-[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel2" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel2" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
 
 [node name="Panel3" parent="PanelDinding/Barat" unique_id=1791879246 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, 0)
 
-[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel3" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel3" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
 
 [node name="Panel4" parent="PanelDinding/Barat" unique_id=553311908 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.85, 0, -2)
 
-[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel4" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Barat/Panel4" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
 
 [node name="Timur" type="Node3D" parent="PanelDinding" unique_id=2125068897]
@@ -344,25 +356,25 @@ surface_material_override/0 = SubResource("StandardMaterial3D_bx4pu")
 [node name="Panel1" parent="PanelDinding/Timur" unique_id=1595325117 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, -4)
 
-[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel1" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel1" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
 
 [node name="Panel2" parent="PanelDinding/Timur" unique_id=1935698683 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, -2)
 
-[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel2" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel2" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
 
 [node name="Panel4" parent="PanelDinding/Timur" unique_id=117864908 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, 0)
 
-[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel4" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel4" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
 
 [node name="Panel5" parent="PanelDinding/Timur" unique_id=1892915183 instance=ExtResource("8_tdfnd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.85, 0, 2)
 
-[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel5" index="0" unique_id=452819097]
+[node name="wall_cream_2m" parent="PanelDinding/Timur/Panel5" index="0" unique_id=1864241905]
 surface_material_override/0 = SubResource("StandardMaterial3D_tt5p4")
 
 [node name="ArchwayMasuk" parent="." unique_id=254446798 instance=ExtResource("11_udq05")]
@@ -396,6 +408,18 @@ material = SubResource("StandardMaterial3D_n5hh5")
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1, 2.75, 0.03)
 size = Vector3(0.5, 0.4, 0.12)
 material = SubResource("StandardMaterial3D_n5hh5")
+
+[node name="Jeda" parent="." unique_id=1864181515 instance=ExtResource("12_vomnn")]
+
+[node name="Suara" type="AudioStreamPlayer" parent="." unique_id=1320814974]
+script = ExtResource("13_xrqgg")
+SuaraAmbil = ExtResource("14_vv1nn")
+SuaraBenar = ExtResource("15_3hsjq")
+SuaraSalah = ExtResource("16_un6s7")
+SuaraLangkah = ExtResource("17_cmcbt")
+SuaraDetak = ExtResource("18_nfk33")
+JingleMenang = ExtResource("19_nmirv")
+JingleKalah = ExtResource("20_13s85")
 
 [editable path="MejaResepsionis"]
 [editable path="RakSurat"]
