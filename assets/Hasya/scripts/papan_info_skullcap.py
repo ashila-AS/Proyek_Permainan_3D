@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix
 
 
-NAMA_FILE = "papan_info_skullcap"
+NAMA_FILE = "papan_info_skullcap_homo_erectus"
 JUDUL = "SKULLCAP\nHOMO ERECTUS"
 KETERANGAN = "Bagian atas tengkorak manusia purba."
 

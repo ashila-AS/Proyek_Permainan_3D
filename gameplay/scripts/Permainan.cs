@@ -69,6 +69,7 @@ public partial class Permainan : Node3D
 
 		var interaksi = _pemain.GetNode<Interaksi>("Interaksi");
 		interaksi.LevelGagal += () => Muat(tujuan, "");
+		interaksi.LevelKeluar += () => Pindah("Aula");
 
 		SiapkanPintu(tujuan);
 
