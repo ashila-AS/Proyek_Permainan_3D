@@ -2,8 +2,10 @@
 
 [ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_mr2hl"]
 [ext_resource type="Script" uid="uid://cmh7n502qw2ss" path="res://ui/scripts/Jeda.cs" id="1_xeb20"]
+[ext_resource type="Texture2D" uid="uid://bvh68w7uy126h" path="res://ui/icon/Volume 256 px.png" id="2_j365q"]
 [ext_resource type="FontFile" uid="uid://djnqnqbyu4tjk" path="res://ui/fonts/YoungSerif-Regular.ttf" id="2_xeb20"]
 [ext_resource type="Script" uid="uid://ds2hhq6gf7brs" path="res://ui/scripts/TombolAnimasi.cs" id="3_j5o3h"]
+[ext_resource type="Texture2D" uid="uid://di8k3yna2si6e" path="res://ui/icon/Mute 2 256 px.png" id="3_knoyk"]
 [ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="4_j365q"]
 [ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="5_knoyk"]
 
@@ -38,6 +40,8 @@ corner_detail = 20
 [node name="Jeda" type="CanvasLayer" unique_id=1864181515]
 process_mode = 3
 script = ExtResource("1_xeb20")
+IkonNyala = ExtResource("2_j365q")
+IkonMati = ExtResource("3_knoyk")
 
 [node name="Control" type="Control" parent="." unique_id=2098138832]
 layout_mode = 3
@@ -131,5 +135,17 @@ script = ExtResource("3_j5o3h")
 SuaraSorot = ExtResource("4_j365q")
 SuaraKlik = ExtResource("5_knoyk")
 
-[node name="HSeparator" type="HSeparator" parent="Control/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=376582333]
-layout_mode = 2
+[node name="SuaraButton" type="Button" parent="Control" unique_id=2112582452]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -111.94495
+offset_top = 20.0
+offset_right = -81.94495
+offset_bottom = 50.0
+grow_horizontal = 0
+icon_alignment = 1
+script = ExtResource("3_j5o3h")

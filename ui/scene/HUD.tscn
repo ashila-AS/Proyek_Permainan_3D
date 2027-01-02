@@ -4,8 +4,12 @@
 [ext_resource type="Script" uid="uid://hn3t5aor3nn2" path="res://ui/scripts/HUD.cs" id="1_ed0cy"]
 [ext_resource type="Script" uid="uid://bob7db17kjooh" path="res://ui/scripts/Suara.cs" id="3_qt4ho"]
 [ext_resource type="AudioStream" uid="uid://brx3eg44llfcw" path="res://assets/audio/dull_thud_impact.wav" id="4_3irj8"]
-[ext_resource type="AudioStream" uid="uid://hccbfgk3hvvg" path="res://assets/audio/correct_answer_ding.wav" id="5_dxmpa"]
-[ext_resource type="AudioStream" uid="uid://btulyjmgr6hom" path="res://assets/audio/wrong_chime.wav" id="6_qt4ho"]
+[ext_resource type="AudioStream" uid="uid://cqx5po43y12rd" path="res://assets/audio/soundza-correct-bell.wav" id="5_dxmpa"]
+[ext_resource type="AudioStream" uid="uid://byliw8m7e83k6" path="res://assets/audio/soundza-wrong-buzzer.wav" id="6_ihb0b"]
+[ext_resource type="AudioStream" uid="uid://1dcyu70k4lj2" path="res://assets/audio/soft_footsteps.wav" id="7_ihb0b"]
+[ext_resource type="AudioStream" uid="uid://c85h0xuwds0t7" path="res://assets/audio/soundza-game-show-countdown-timer.wav" id="8_bne8b"]
+[ext_resource type="AudioStream" uid="uid://bbm3s53y26057" path="res://assets/audio/achievement_sparkle.wav" id="8_kcgll"]
+[ext_resource type="AudioStream" uid="uid://cstiacdky0xt" path="res://assets/audio/soundza-noisy-wrong-buzzer.wav" id="10_xxpus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bb1gm"]
 content_margin_left = 18.0
@@ -248,4 +252,8 @@ vertical_alignment = 1
 script = ExtResource("3_qt4ho")
 SuaraAmbil = ExtResource("4_3irj8")
 SuaraBenar = ExtResource("5_dxmpa")
-SuaraSalah = ExtResource("6_qt4ho")
+SuaraSalah = ExtResource("6_ihb0b")
+SuaraLangkah = ExtResource("7_ihb0b")
+SuaraDetak = ExtResource("8_bne8b")
+JingleMenang = ExtResource("8_kcgll")
+JingleKalah = ExtResource("10_xxpus")

@@ -2,6 +2,7 @@ using Godot;
 
 public partial class HUD : CanvasLayer
 {
+	private int _detikTerakhir;
 	public override void _Ready()
 	{
 		AddToGroup("hud");
@@ -30,6 +31,10 @@ public partial class HUD : CanvasLayer
 
 		int s = Mathf.CeilToInt(Mathf.Max(0, sisa));
 		Teks("%Patroli", $"PATROLI · {s / 60:00}:{s % 60:00}");
+		
+		if (s <= 10 && s > 0 && s != _detikTerakhir)
+			GetTree().CallGroup("suara", "Detak");
+		_detikTerakhir = s;
 
 		var bar = GetNodeOrNull<ProgressBar>("%Bar") ?? GetNodeOrNull<ProgressBar>("%Progress");
 		if (bar == null) return;

@@ -2,20 +2,32 @@
 
 [ext_resource type="Theme" uid="uid://ljekle36i522" path="res://ui/theme.tres" id="1_maw8t"]
 [ext_resource type="Script" uid="uid://ca0np14cxuoyk" path="res://ui/scripts/BackButton.cs" id="2_wwje5"]
+[ext_resource type="Texture2D" uid="uid://bkuint0urm4no" path="res://ui/icon/Background.png" id="2_y1cma"]
+[ext_resource type="Script" uid="uid://cjlx3t40o3e6h" path="res://ui/scripts/MunculHalus.cs" id="3_3xwmy"]
 [ext_resource type="AudioStream" uid="uid://ccdw2mhioq6ou" path="res://assets/audio/button_tick.wav" id="3_5k313"]
+[ext_resource type="FontFile" uid="uid://djnqnqbyu4tjk" path="res://ui/fonts/YoungSerif-Regular.ttf" id="3_y1cma"]
 [ext_resource type="AudioStream" uid="uid://028lk88gekx6" path="res://assets/audio/click_snap.wav" id="4_xjyc1"]
+[ext_resource type="Texture2D" uid="uid://lyu5umq5cluo" path="res://ui/icon/Musick note 256 px.png" id="5_y1cma"]
+[ext_resource type="Texture2D" uid="uid://f6q8bhxgbtxs" path="res://ui/icon/Gamepad 2 256 px.png" id="6_3xwmy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0vqk8"]
-bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
 content_margin_left = 18.0
 content_margin_top = 10.0
 content_margin_right = 18.0
 content_margin_bottom = 10.0
+bg_color = Color(0.05490196, 0.101960786, 0.15294118, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.84132195, 0.7163512, 0.4640627, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dsmnp"]
+load_path = "res://.godot/imported/Setting 2 256 px.png-bb9491b15b3d23b8b5003be5ab938fba.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xww4o"]
 bg_color = Color(0.7764706, 0.6509804, 0.3882353, 1)
@@ -44,6 +56,20 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03529412, 0.07450981, 0.11372549, 1)
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=899847603]
+modulate = Color(1, 1, 1, 0.37254903)
+self_modulate = Color(1, 1, 1, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_y1cma")
+expand_mode = 1
+
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1202371397]
 layout_mode = 1
 anchors_preset = 15
@@ -51,11 +77,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("3_3xwmy")
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=883748506]
 custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0vqk8")
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1349039287]
 layout_mode = 2
@@ -70,19 +96,147 @@ theme_override_constants/separation = 2
 
 [node name="Judul" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=485104206]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("3_y1cma")
+theme_override_font_sizes/font_size = 42
 text = "TIM TOBANGADO"
+horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1556081910]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Anggota" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1574018868]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2015436237]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Ashila" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=140315176]
+custom_minimum_size = Vector2(280, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0vqk8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila" unique_id=2028568128]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila/VBoxContainer" unique_id=670593590]
+custom_minimum_size = Vector2(70, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("CompressedTexture2D_dsmnp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nama" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila/VBoxContainer" unique_id=1574018868]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "1. Ashila Aulia Salwa (251511035)
-2. Hasya Nadana Hakim (251511040)
-3. Rainissa Azizah (251511059)"
+text = "Ashila Aulia Salwa"
+horizontal_alignment = 1
+
+[node name="Github" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila/VBoxContainer" unique_id=1688034850]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Ashila-AS"
+horizontal_alignment = 1
+
+[node name="Tugas" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila/VBoxContainer" unique_id=304328900]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Gameplay & Integrasi"
+horizontal_alignment = 1
+
+[node name="NIM" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Ashila/VBoxContainer" unique_id=1455625089]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "251511035"
+horizontal_alignment = 1
+
+[node name="Hasya" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1013359414]
+custom_minimum_size = Vector2(280, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0vqk8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya" unique_id=1868337643]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya/VBoxContainer" unique_id=421548500]
+custom_minimum_size = Vector2(70, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_y1cma")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nama" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya/VBoxContainer" unique_id=915025317]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hasya Nadana Hakim"
+horizontal_alignment = 1
+
+[node name="Github" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya/VBoxContainer" unique_id=874432405]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "shiningsstars"
+horizontal_alignment = 1
+
+[node name="Tugas" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya/VBoxContainer" unique_id=144579034]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "UI & Audio"
+horizontal_alignment = 1
+
+[node name="NIM" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Hasya/VBoxContainer" unique_id=388357654]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "251511040"
+horizontal_alignment = 1
+
+[node name="Rainissa" type="PanelContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=689724975]
+custom_minimum_size = Vector2(280, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0vqk8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa" unique_id=1493655057]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa/VBoxContainer" unique_id=863947582]
+custom_minimum_size = Vector2(70, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_3xwmy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nama" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa/VBoxContainer" unique_id=1759813480]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Rainissa Azizah"
+horizontal_alignment = 1
+
+[node name="Github" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa/VBoxContainer" unique_id=2021703774]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "rainissa"
+horizontal_alignment = 1
+
+[node name="Tugas" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa/VBoxContainer" unique_id=1876752811]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Dunia & Gerak"
+horizontal_alignment = 1
+
+[node name="NIM" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Rainissa/VBoxContainer" unique_id=893776234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "251511059"
+horizontal_alignment = 1
 
 [node name="HSeparator2" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1445471705]
 layout_mode = 2

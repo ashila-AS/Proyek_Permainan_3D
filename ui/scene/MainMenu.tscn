@@ -249,3 +249,13 @@ flat = true
 script = ExtResource("5_tn1ha")
 SuaraSorot = ExtResource("6_ngg10")
 SuaraKlik = ExtResource("7_8q32h")
+
+[node name="KonfirmasiKeluar" type="ConfirmationDialog" parent="." unique_id=1011132371]
+oversampling_override = 1.0
+mode = 1
+title = "Keluar"
+theme = ExtResource("1_ignij")
+ok_button_text = "Ya, Keluar"
+dialog_text = "Yakin mau keluar dari museum?"
+dialog_autowrap = true
+cancel_button_text = "Batal"

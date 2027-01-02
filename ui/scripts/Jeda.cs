@@ -2,13 +2,18 @@ using Godot;
 
 public partial class Jeda : CanvasLayer
 {
+	[Export] public Texture2D IkonNyala;
+	[Export] public Texture2D IkonMati;
+
 	private Input.MouseModeEnum _mouse;
+	private Control _akar;
 
 	public override void _Ready()
 	{
 		ProcessMode = ProcessModeEnum.Always;
 		Layer = 10;
-		GetNode<Control>("Control").Visible = false;
+		_akar = GetNodeOrNull<Control>("Akar") ?? GetNode<Control>("Control");
+		_akar.Visible = false;
 
 		GetNode<Button>("%LanjutButton").Pressed += () => Atur(false);
 		GetNode<Button>("%UlangiButton").Pressed += () =>
@@ -27,7 +32,15 @@ public partial class Jeda : CanvasLayer
 		if (suara == null) return;
 
 		int master = AudioServer.GetBusIndex("Master");
-		void Perbarui() => suara.Text = AudioServer.IsBusMute(master) ? "SUARA: MATI" : "SUARA: NYALA";
+		suara.ExpandIcon = true;
+		void Perbarui()
+		{
+			bool mati = AudioServer.IsBusMute(master);
+			var ikon = mati ? IkonMati : IkonNyala;
+			suara.Icon = ikon;
+			// kalau ikon belum diisi, tampilkan teks
+			suara.Text = ikon != null ? "" : mati ? "SUARA: MATI" : "SUARA: NYALA";
+		}
 		Perbarui();
 		suara.Pressed += () =>
 		{
@@ -41,7 +54,7 @@ public partial class Jeda : CanvasLayer
 		if (!e.IsActionPressed("ui_cancel")) return; // Esc
 
 		// jangan buka jeda saat layar hasil sedang tampil
-		if (GetTree().Paused && !GetNode<Control>("Control").Visible) return;
+		if (GetTree().Paused && !_akar.Visible) return;
 
 		Atur(!GetTree().Paused);
 		GetViewport().SetInputAsHandled();
@@ -52,6 +65,6 @@ public partial class Jeda : CanvasLayer
 		if (jeda) _mouse = Input.MouseMode;
 		Input.MouseMode = jeda ? Input.MouseModeEnum.Visible : _mouse;
 		GetTree().Paused = jeda;
-		GetNode<Control>("Control").Visible = jeda;
+		_akar.Visible = jeda;
 	}
 }
