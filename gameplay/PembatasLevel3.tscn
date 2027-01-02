@@ -1,0 +1,191 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ptlkdptevwfc" path="res://assets/Rainissa/glb/tiang_pembatas.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="a"]
+size = Vector3(1.4333, 0.95, 0.12)
+
+[sub_resource type="BoxShape3D" id="s"]
+size = Vector3(1.2917, 0.95, 0.12)
+
+[node name="Pembatas" type="Node3D"]
+
+[node name="Pagar1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.583, 0, -3.300)
+
+[node name="Model" parent="Pagar1" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.150, 0, -3.300)
+
+[node name="Model" parent="Pagar2" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.717, 0, -3.300)
+
+[node name="Model" parent="Pagar3" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.717, 0, -3.300)
+
+[node name="Model" parent="Pagar4" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar5" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.150, 0, -3.300)
+
+[node name="Model" parent="Pagar5" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar6" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.583, 0, -3.300)
+
+[node name="Model" parent="Pagar6" instance=ExtResource("1")]
+transform = Transform3D(0.8635, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("a")
+
+[node name="Pagar7" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, -2.654)
+
+[node name="Model" parent="Pagar7" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar8" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, -1.362)
+
+[node name="Model" parent="Pagar8" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar9" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, -0.071)
+
+[node name="Model" parent="Pagar9" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar10" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, 1.221)
+
+[node name="Model" parent="Pagar10" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar11" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, 2.513)
+
+[node name="Model" parent="Pagar11" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar12" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.300, 0, 3.804)
+
+[node name="Model" parent="Pagar12" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar13" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, -2.654)
+
+[node name="Model" parent="Pagar13" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar14" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, -1.362)
+
+[node name="Model" parent="Pagar14" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar15" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, -0.071)
+
+[node name="Model" parent="Pagar15" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar16" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, 1.221)
+
+[node name="Model" parent="Pagar16" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar17" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, 2.513)
+
+[node name="Model" parent="Pagar17" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")
+
+[node name="Pagar18" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.300, 0, 3.804)
+
+[node name="Model" parent="Pagar18" instance=ExtResource("1")]
+transform = Transform3D(0.7781, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pagar18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("s")

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="1_vl2as"]
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="2_8mjqt"]
+[ext_resource type="Material" uid="uid://cjw2qric1qtld" path="res://world/materials/bahan_lantai.tres" id="2_vomnn"]
 [ext_resource type="PackedScene" uid="uid://d0hnx5gjfw15u" path="res://assets/Hasya/glb/lampu_dinding.glb" id="3_3fjlf"]
 [ext_resource type="Script" uid="uid://dexs7bbva27xj" path="res://world/scripts/PemicuPindah.cs" id="4_8mjqt"]
 [ext_resource type="PackedScene" uid="uid://8myakxnwu81o" path="res://assets/Rainissa/glb/meja_resepsionis.glb" id="5_3fjlf"]
@@ -24,10 +25,6 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tdfnd"]
 size = Vector3(1.8, 2.8, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrivr"]
-albedo_color = Color(0.3372549, 0.38039216, 0.47058824, 1)
-roughness = 0.3
 
 [sub_resource type="Environment" id="Environment_5iek5"]
 background_mode = 1
@@ -94,7 +91,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
 size = Vector3(8, 0.2, 8)
-material = SubResource("StandardMaterial3D_xrivr")
+material = ExtResource("2_vomnn")
 
 [node name="Dinding" type="CSGCombiner3D" parent="." unique_id=930832219]
 use_collision = true

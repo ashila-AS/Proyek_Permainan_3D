@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdy8ctek62iek"]
 
-[ext_resource type="Material" uid="uid://pr1m0n4gpowx" path="res://world/materials/bahan_karpet.tres" id="1_rtbm5"]
+[ext_resource type="Material" uid="uid://cjw2qric1qtld" path="res://world/materials/bahan_lantai.tres" id="1_mmwi4"]
 [ext_resource type="PackedScene" uid="uid://dif7nq60rvrty" path="res://assets/Rainissa/glb/pintu.glb" id="2_o6sm4"]
 [ext_resource type="Material" uid="uid://mmii2pfixd3" path="res://world/materials/bahan_dinding.tres" id="3_wwbt4"]
 [ext_resource type="PackedScene" uid="uid://dwba864mfyx5g" path="res://assets/Hasya/glb/lampu.glb" id="4_mmwi4"]
@@ -78,7 +78,7 @@ roughness = 0.85
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 use_collision = true
 size = Vector3(10, 0.2, 6)
-material = ExtResource("1_rtbm5")
+material = ExtResource("1_mmwi4")
 
 [node name="PintuBarat" parent="." unique_id=1524084808 instance=ExtResource("2_o6sm4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 0)

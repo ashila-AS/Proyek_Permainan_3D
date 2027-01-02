@@ -36,25 +36,63 @@ balok("topi_utama", (0.28, 0.28, 0.09), (0.00,  0.00, 1.805))
 balok("aksen_topi", (0.29, 0.29, 0.03), (0.00,  0.00, 1.765))
 balok("topi_lidah", (0.26, 0.12, 0.03), (0.00, -0.16, 1.76))
 
+# 5b. Muka (depan = arah -Y, permukaan kepala di y = -0.12)
+# Rambut di sisi dan belakang kepala, tepat di bawah topi
+for x, label in [(-0.133, "kiri"), (0.133, "kanan")]:
+    balok(f"rambut_{label}", (0.03, 0.20, 0.12), (x, 0.02, 1.70))
+    balok(f"telinga_{label}", (0.03, 0.05, 0.07), (x, 0.00, 1.60))
+balok("rambut_belakang", (0.26, 0.03, 0.12), (0.00, 0.133, 1.70))
+
+# Mata kecil dan alis tebal
+for x, label in [(-0.055, "kiri"), (0.055, "kanan")]:
+    balok(f"mata_{label}", (0.035, 0.02, 0.05),  (x, -0.125, 1.65))
+    balok(f"alis_{label}", (0.08,  0.02, 0.025), (x, -0.125, 1.705))
+
+# Hidung menonjol
+balok("hidung", (0.05, 0.05, 0.07), (0.00, -0.145, 1.61))
+
+# Kumis: bagian tengah dan dua ujung yang turun
+balok("kumis_tengah", (0.12, 0.03, 0.03), (0.00, -0.135, 1.567))
+for x, label in [(-0.065, "kiri"), (0.065, "kanan")]:
+    balok(f"kumis_{label}", (0.035, 0.03, 0.055), (x, -0.135, 1.545))
+
+# 5c. Senter di tangan kanan, menghadap ke depan (-Y)
+balok("senter_badan",  (0.06, 0.20, 0.06), (0.29, -0.10,  0.79))
+balok("senter_kepala", (0.09, 0.06, 0.09), (0.29, -0.23,  0.79))
+balok("senter_lensa",  (0.07, 0.01, 0.07), (0.29, -0.262, 0.79))
+
 # 6. Material sesuai palet GDD
 def bahan(nama, warna):
     m = bpy.data.materials.new(nama)
     m.use_nodes = True
     m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = warna
     return m
+def bahan_menyala(nama, warna, kekuatan):
+    m = bahan(nama, warna)
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Emission Color"].default_value = warna
+    bsdf.inputs["Emission Strength"].default_value = kekuatan
+    return m
 
 biru  = bahan("biru_malam",   (0.10, 0.14, 0.22, 1))
 hitam = bahan("hitam_hangat", (0.07, 0.07, 0.08, 1))
+hitam_pekat = bahan("hitam_pekat",  (0.02, 0.015, 0.015, 1))
 emas  = bahan("emas_pudar",   (0.72, 0.55, 0.22, 1))
-krem  = bahan("krem_gelap",   (0.58, 0.47, 0.36, 1))
+kulit = bahan("kulit_cokelat", (0.62, 0.28, 0.11, 1))
+lensa  = bahan_menyala("lensa_senter", (1.0, 0.88, 0.66, 1), 2.0)
 
 for obj in bpy.data.objects:
-    if obj.name.startswith("aksen_"):
+    n = obj.name
+    if obj.name.startswith("aksen_") or obj.name == "senter_kepala":
         obj.data.materials.append(emas)
-    elif obj.name.startswith(("kaki_", "sepatu_")) or obj.name == "sabuk":
+    elif obj.name == "senter_lensa":
+        obj.data.materials.append(lensa)
+    elif n.startswith(("rambut_", "alis_", "mata_", "kumis_")):
+        obj.data.materials.append(hitam_pekat)
+    elif obj.name.startswith(("kaki_", "sepatu_", "senter_")) or n == "sabuk":
         obj.data.materials.append(hitam)
-    elif obj.name.startswith(("kepala", "leher", "tangan_")):
-        obj.data.materials.append(krem)
+    elif obj.name.startswith(("kepala", "leher", "tangan_", "hidung", "telinga_")):
+        obj.data.materials.append(kulit)
     else:
         obj.data.materials.append(biru)
 

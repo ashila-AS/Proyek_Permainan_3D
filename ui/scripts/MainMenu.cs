@@ -112,4 +112,53 @@ public partial class MainMenu : Node
 		float putar = Mathf.Min(t * 1.5f, 1.0f);
 		_kamera.GlobalBasis = new Basis(_arahAwal.Slerp(_arahAkhir, putar));
 	}
+
+	private async void Mulai()
+	{
+		if (_mulai)
+		{
+			return;
+		}
+
+		_mulai = true;
+
+		// samakan posisi kamera dengan tampilan yang sedang terlihat
+		_awal = _kamera.GlobalPosition
+			+ _kamera.GlobalBasis.X * _kamera.HOffset;
+		_kamera.HOffset = 0;
+		_kamera.GlobalPosition = _awal;
+
+		_akhir = Pintu.Lerp(_awal, 0.1f);
+		_arahAwal = _kamera.GlobalBasis.GetRotationQuaternion();
+		_arahAkhir = Basis.LookingAt(Pintu - _awal).GetRotationQuaternion();
+
+		var panel = GetNode<Control>("ColorRect/Panel");
+
+		Tween pudar = CreateTween();
+		pudar.TweenProperty(panel, "modulate:a", 0.0f, 0.5f);
+
+		Tween zoom = CreateTween();
+		zoom.SetTrans(Tween.TransitionType.Sine);
+		zoom.SetEase(Tween.EaseType.InOut);
+		zoom.TweenMethod(
+			Callable.From<float>(GerakKamera),
+			0.0f,
+			1.0f,
+			LamaZoom
+		);
+
+		await ToSignal(zoom, Tween.SignalName.Finished);
+
+		GetNode<Transisi>("/root/Transisi")
+			.PindahKe("res://gameplay/Game.tscn");
+	}
+
+	private void GerakKamera(float t)
+	{
+		_kamera.GlobalPosition = _awal.Lerp(_akhir, t);
+
+		// kamera lebih dulu menoleh ke pintu, baru mendekat
+		float putar = Mathf.Min(t * 1.5f, 1.0f);
+		_kamera.GlobalBasis = new Basis(_arahAwal.Slerp(_arahAkhir, putar));
+	}
 }
