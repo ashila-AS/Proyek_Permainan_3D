@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
@@ -17,6 +18,10 @@ public partial class Interaksi : Area3D
 	private readonly List<SlotLukisan> _target = new();
 	private readonly Dictionary<SlotLukisan, Node3D> _papan = new();
 
+	public event Action LevelSelesai;
+	public event Action LevelGagal;
+
+	private Node _akarLevel;
 	private int _level = 1;
 	private int _jumlah = 3;
 	private float _sisaWaktu;
@@ -60,14 +65,25 @@ public partial class Interaksi : Area3D
 	{
 		Node akar = GetTree().CurrentScene;
 
-		if (Cari(akar, "Level2") != null)
+		Node satu = Cari(akar, "Level1");
+		Node dua = Cari(akar, "Level2");
+		Node tiga = Cari(akar, "Level3");
+		_akarLevel = satu ?? dua ?? tiga;
+
+		// lobi dan aula tidak punya permainan
+		if (_akarLevel == null)
+		{
+			return;
+		}
+
+		if (dua != null)
 		{
 			_level = 2;
 			_jumlah = 5;
 			_sisaWaktu = 45;
 			_pakaiWaktu = true;
 		}
-		else if (Cari(akar, "Level3") != null)
+		else if (tiga != null)
 		{
 			_level = 3;
 			_jumlah = 7;
@@ -376,6 +392,7 @@ public partial class Interaksi : Area3D
 		{
 			_selesai = true;
 			Pesan("LEVEL " + _level + " SELESAI!", Colors.Gold);
+			LevelSelesai?.Invoke();
 		}
 		else if (benar)
 		{
@@ -406,7 +423,7 @@ public partial class Interaksi : Area3D
 		}
 
 		_penjaga = aset.Instantiate<Node3D>();
-		GetTree().CurrentScene.AddChild(_penjaga);
+		_akarLevel.AddChild(_penjaga);
 		_penjaga.GlobalPosition = new Vector3(0, 0, 4.4f);
 	}
 
@@ -424,12 +441,24 @@ public partial class Interaksi : Area3D
 		{
 			_tertangkap = true;
 			Pesan("Tertangkap! Level diulang...", Colors.Red);
-			GetTree().CreateTimer(3).Timeout += () => GetTree().ReloadCurrentScene();
+			GetTree().CreateTimer(3).Timeout += Ulangi;
 			return;
 		}
 
 		_penjaga.LookAt(tujuan, Vector3.Up, true);
 		_penjaga.GlobalPosition = _penjaga.GlobalPosition.MoveToward(tujuan, KecepatanPenjaga * delta);
+	}
+
+	private void Ulangi()
+	{
+		if (LevelGagal != null)
+		{
+			LevelGagal.Invoke();
+		}
+		else
+		{
+			GetTree().ReloadCurrentScene();
+		}
 	}
 
 	private void Pesan(string isi, Color warna)
